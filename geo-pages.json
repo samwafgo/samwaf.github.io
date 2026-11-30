@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-11-27T05:34:00.159Z"
+      "lastmod": "2026-11-30T02:28:54.396Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-11-27T05:34:00.159Z"
+      "lastmod": "2026-11-30T02:28:54.396Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -172,7 +172,7 @@
       "url": "https://doc.samwaf.com/en/guide/BlockingPage.html",
       "title": "Custom Blocking Response Page",
       "description": "Custom Blocking Response Page: The custom blocking response page lets you customize what the WAF returns to a visitor when it blocks a request. You can configure a dedicated response code, response content, and response headers per…",
-      "lastmod": "2026-10-19T06:52:38.000Z"
+      "lastmod": "2026-11-30T02:28:31.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/CacheRule.html",
@@ -568,7 +568,7 @@
       "url": "https://doc.samwaf.com/guide/BlockingPage.html",
       "title": "自定义拦截响应界面",
       "description": "自定义拦截响应界面：自定义拦截响应界面用于自定义 WAF 拦截请求时返回给访客的内容。你可以为不同网站、不同攻击类型配置专属的响应代码、响应内容和响应 Header，让拦截页面更友好或更贴合业务。 如需修改或删除，可在列表操作列点击 编辑 或 删除 。",
-      "lastmod": "2026-10-19T06:52:38.000Z"
+      "lastmod": "2026-11-30T02:28:31.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/CacheRule.html",
