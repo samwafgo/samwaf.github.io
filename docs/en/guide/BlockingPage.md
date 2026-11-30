@@ -29,8 +29,25 @@ To modify or remove a template, use **Edit** or **Delete** in the list action co
 | Website | The website the template belongs to; can be the global website or a specific website. |
 | Attack Type | The attack type the template applies to; "General (All Types)" applies to all types. |
 | Response Code | The HTTP status code returned to the visitor; default is `403`. |
+| Content Priority | Controls how responses returned by the **origin** with the matching status code are handled after the WAF allows the request (see below). Requests blocked by the WAF itself always use the custom template. |
 | Response Content | The content returned to the visitor; variables are supported. |
 | Response Header Information | The HTTP response headers returned to the visitor, configured as "key = value"; at least one is required. |
+
+### Content Priority (Origin Response Handling)
+
+Custom Blocking Response Pages serve both WAF block pages and custom origin error pages (such as `404`/`500`/`502`), distinguished by **Content Priority**:
+
+| Option | Behavior | Default |
+| --- | --- | --- |
+| **WAF Blocks Only** (`waf_only`) | Rendered only when SamWaf itself blocks the request. When the request is allowed to the origin and the origin returns the same status code (including an empty body), the origin response is always passed through unchanged. | Default for new general `403` templates; always enforced for templates bound to a specific **Attack Type**. |
+| **Backend Response First** (`backend`) | If the origin returns a non-empty body (such as a JSON API error or an IIS/Nginx error page), it is passed through as-is (status code, `Content-Type`, and body preserved). The custom template is used as a fallback only when the origin body is empty. | Default for new non-`403` templates (e.g., `404`/`500`/`502`). |
+| **Always Override Backend** (`samwaf`) | Whenever the origin returns the matching status code, this template replaces the origin response regardless of whether the origin sent a body. | Optional for unified custom origin error pages (preserved for legacy saved entries). |
+
+::: tip Troubleshooting: Visit log shows "Allowed" (or IP is whitelisted / site protection is off), yet the browser shows a WAF block page
+When SamWaf allows a request to the origin and the origin itself returns `403` (for example IIS Dynamic IP Restrictions, Nginx `deny`, or application authorization), a saved `403` template configured as **Always Override Backend** (or **Backend Response First** when the origin sends an empty body) replaces the origin's `403` response with the block template.
+
+Fix: Open **Custom Blocking Response Pages**, find the `403` entry for the website or Global Website (entries that also override origin `403` responses are highlighted with an **Also handles origin 403** badge), and switch its Content Priority to **WAF Blocks Only**.
+:::
 
 ### Attack Type
 
@@ -198,4 +215,5 @@ If you want to use JSON for API interfaces, set the `Content-Type` to: `text/jso
 
 | Date | Applies to | Description |
 | --- | --- | --- |
+| 2026-11-29 | Unreleased (planned v1.3.26) | Added **WAF Blocks Only** (`waf_only`) to Content Priority: new general `403` templates default to `waf_only`, new non-`403` templates default to `backend`, attack-specific templates never override origin responses, and legacy `403` rows that override origin responses are highlighted in the list. |
 | 2026-10-13 | v1.3.25-beta.8 | Added the `[[.SAMWAF_IP]]` (visitor IP) variable; the built-in default block page now also shows the visitor IP. Documented the existing `[[.SAMWAF_BLOCK_INFO]]` (block reason) variable. |
