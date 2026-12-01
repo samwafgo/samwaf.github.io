@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/api/operations.html</loc>
-    <lastmod>2026-11-30T02:28:54.396Z</lastmod>
+    <lastmod>2026-12-01T09:44:32.574Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/dev/</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/api/operations.html</loc>
-    <lastmod>2026-11-30T02:28:54.396Z</lastmod>
+    <lastmod>2026-12-01T09:44:32.574Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/dev/</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/</loc>
-    <lastmod>2026-11-13T14:00:37.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/AccessAccount.html</loc>
@@ -106,7 +106,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/AttackLog.html</loc>
-    <lastmod>2026-10-19T06:52:38.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/BatchTask.html</loc>
@@ -129,12 +129,16 @@
     <lastmod>2026-10-14T01:46:23.000Z</lastmod>
   </url>
   <url>
+    <loc>https://doc.samwaf.com/en/guide/ConfigBackup.html</loc>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
+  </url>
+  <url>
     <loc>https://doc.samwaf.com/en/guide/DataRetention.html</loc>
     <lastmod>2026-10-09T02:14:04.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/FileManage.html</loc>
-    <lastmod>2026-06-30T06:56:14.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/FirewallIPBlock.html</loc>
@@ -326,7 +330,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/</loc>
-    <lastmod>2026-11-13T14:00:37.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/AccessAccount.html</loc>
@@ -370,7 +374,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/AttackLog.html</loc>
-    <lastmod>2026-10-19T06:52:38.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/BatchTask.html</loc>
@@ -393,12 +397,16 @@
     <lastmod>2026-10-14T01:46:23.000Z</lastmod>
   </url>
   <url>
+    <loc>https://doc.samwaf.com/guide/ConfigBackup.html</loc>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
+  </url>
+  <url>
     <loc>https://doc.samwaf.com/guide/DataRetention.html</loc>
     <lastmod>2026-10-09T02:14:04.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/FileManage.html</loc>
-    <lastmod>2026-06-30T06:56:14.000Z</lastmod>
+    <lastmod>2026-12-01T09:44:05.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/FirewallIPBlock.html</loc>
