@@ -94,6 +94,7 @@ export const enSidebar = sidebar({
                 "/en/guide/SysLog.md",
                 "/en/guide/AccessAudit.md",
                 "/en/guide/SystemConfig.md",
+                "/en/guide/ConfigBackup.md",
                 "/en/guide/PrivateInfo.md",
                 "/en/guide/SecurityReport.md",
                 "/en/guide/DataRetention.md",

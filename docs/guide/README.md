@@ -62,6 +62,7 @@
 - [系统日志](./SysLog.md)
 - [安全审计](./AccessAudit.md)
 - [系统配置](./SystemConfig.md)
+- [配置备份](./ConfigBackup.md)
 - [密钥管理](./PrivateInfo.md)
 - [安全运营报告](./SecurityReport.md)
 - [数据留存](./DataRetention.md)

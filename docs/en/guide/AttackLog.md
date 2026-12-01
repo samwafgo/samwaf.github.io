@@ -19,7 +19,7 @@ IPs in the list are clickable — one click opens **IP Policy Match Lookup**, wh
 1. Use the **Triggered Rule** tabs or dropdown at the top to select the rule to view (choose "All Rules" to see everything).
 2. Enter a source IP in the **IP** field for an exact lookup.
 3. Click **Search** to filter, or **Reset** to clear conditions.
-4. The list is sorted by first/latest access time by default; click a column header to sort.
+4. The list is sorted by **Latest Access Time** descending by default. Click the **Blocked Count**, **First Access Time**, or **Latest Access Time** column header for server-side sorting (sorting by **Blocked Count** descending quickly surfaces the most active attacking IPs; changing sort resets pagination to page 1, and clearing sort falls back to Latest Access Time descending). **Allowed Count** is aggregated cross-database from statistics data and is not globally sortable.
 
 ### 2. View Access Details for an IP
 
@@ -85,4 +85,5 @@ Watch only genuinely suspicious IPs and only for a short while - it is not meant
 
 | Date | Applies to | Description |
 | --- | --- | --- |
+| 2026-11-30 | Unreleased | Added server-side column sorting on the Risk Log table by Blocked Count, First Access Time, and Latest Access Time (defaulting to Latest Access Time descending) to quickly locate top attacking IPs. |
 | 2026-10-13 | v1.3.25-beta.8 | Every block during a CC ban window now leaves a "CC ban" narrow row, queryable directly by visit identifier (date and partition ignored); no duplicate request payload is stored and notifications remain throttled. |

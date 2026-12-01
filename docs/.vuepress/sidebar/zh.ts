@@ -94,6 +94,7 @@ export const zhSidebar = sidebar({
                 "/guide/SysLog.md",
                 "/guide/AccessAudit.md",
                 "/guide/SystemConfig.md",
+                "/guide/ConfigBackup.md",
                 "/guide/PrivateInfo.md",
                 "/guide/SecurityReport.md",
                 "/guide/DataRetention.md",
