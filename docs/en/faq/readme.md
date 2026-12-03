@@ -609,3 +609,41 @@ Entries reported as "target table does not exist" or "target already has N rows"
 ./SamWaf64 repairdb     # try to repair a corrupted database
 ./SamWaf64 execsql      # execute SQL statements on a specified database
 ```
+
+---
+
+## 7. Reverse Proxy & Origin Forwarding
+
+### 7.1 Backend Reports URL / Host Mismatch After Upgrading on a Non-Standard Port (e.g. Gitea Missing Port)
+
+**Symptom**:
+
+Your site is served on a non-standard port (for example `https://git.example.com:8443/`). After upgrading to `v1.3.25-beta.12` or later, the backend application (commonly Gitea's `/-/admin` page) shows a warning where the detected URL has lost its port number:
+
+```
+The detected web site URL is "https://git.example.com/", it's unlikely matching the site config.
+Mismatched app.ini ROOT_URL or reverse proxy "Host/X-Forwarded-Proto" config might cause wrong URL links for web UI/mail content/webhook notification/OAuth2 sign-in.
+```
+
+Generated web UI links, email links, webhooks, or OAuth2 callback URLs may also miss the port.
+
+**Cause**:
+
+Starting with `v1.3.25-beta.12`, valid `Host` entries in an enabled site **Custom Request Headers** configuration take effect on origin requests and take precedence over **Pass backend domain**.
+
+If the site previously had a `Host` entry without a port (such as `git.example.com`) or `${hostname}`, older versions did not actually rewrite the outbound `Host`, so the backend kept receiving the visitor's original `git.example.com:8443`. Once upgraded, that `Host` override becomes active and drops `:8443`, causing the backend to detect `https://git.example.com/` instead of its configured `ROOT_URL`.
+
+**How to fix**:
+
+Open the site's **Edit -> Custom Request Headers**, inspect the `Host` entry, and choose one of the following:
+
+1. **Recommended**: set `Host` to `${host}` so the visitor's original `Host` (including the non-standard port) is preserved automatically.
+2. If you need a fixed origin host, include the port explicitly, e.g. `git.example.com:8443`.
+3. If you do not need to override the origin `Host` (and **Pass backend domain** is off), remove the `Host` entry so SamWaf forwards the original visitor `Host` by default.
+
+::: tip `${host}` vs `${hostname}`
+- `${host}` keeps the full visitor `Host` including the port (e.g. `git.example.com:8443`).
+- `${hostname}` keeps only the hostname and strips the port (e.g. `git.example.com`).
+
+If the warning persists after updating `Host`, also verify that **Pass backend domain** is disabled and that no custom `X-Forwarded-Host` header without a port is configured.
+:::

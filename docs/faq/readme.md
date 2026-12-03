@@ -606,3 +606,41 @@ allow_container_selfupdate  容器环境是否允许应用内升级（0 拦截�
 ./SamWaf64 repairdb     # 数据库损坏时尝试修复
 ./SamWaf64 execsql      # 在指定数据库上执行 SQL 语句
 ```
+
+---
+
+## 七、网站反向代理与回源
+
+### 7.1 非标准端口反代升级后，后端提示 URL / Host 不匹配（如 Gitea 丢失端口号）
+
+**现象**：
+
+网站通过非标准端口对外提供访问（例如 `https://git.example.com:8443/`），升级到 `v1.3.25-beta.12` 及以上版本后，后端应用（典型如 Gitea 管理后台 `/-/admin`）弹出类似告警，检测到的地址丢失了端口号：
+
+```
+The detected web site URL is "https://git.example.com/", it's unlikely matching the site config.
+Mismatched app.ini ROOT_URL or reverse proxy "Host/X-Forwarded-Proto" config might cause wrong URL links for web UI/mail content/webhook notification/OAuth2 sign-in.
+```
+
+或者应用生成的站内跳转、邮件链接、Webhook、OAuth2 回调地址均丢失了端口号。
+
+**原因**：
+
+自 `v1.3.25-beta.12` 起，网站「自定义请求头」中启用的有效 `Host` 配置开始真正生效，并优先于「传递后端域名」开关。
+
+如果该站点此前在「自定义请求头」里填写过不带端口的 `Host`（例如 `git.example.com`）或 `${hostname}`，旧版本下该条 `Host` 实际未改写回源请求的 `Host`，后端一直收到访客原始的 `git.example.com:8443`；升级后该配置正式生效，端口 `:8443` 被去掉，导致后端探测到的站点地址变成 `https://git.example.com/`，与后端自身的 `ROOT_URL` 不一致。
+
+**解决方法**：
+
+打开对应站点的「编辑 → 自定义请求头」，检查 `Host` 条目，按以下方式任选其一修改并保存：
+
+1. **推荐**：将 `Host` 的值改为 `${host}`，自动保留访客原始 `Host`（包含非标准端口，后续更换端口也无需再改）。
+2. 如需固定回源地址，把端口号一并写完整，例如 `git.example.com:8443`。
+3. 如无需改写回源 `Host`（且未开启「传递后端域名」），直接删除该条 `Host` 配置，恢复默认透传访客原始 `Host`。
+
+::: tip 区分 `${host}` 与 `${hostname}`
+- `${host}`：保留访客请求的完整 `Host`（含端口，如 `git.example.com:8443`）。
+- `${hostname}`：仅保留主机名，会自动剥离端口（如 `git.example.com`）。
+
+如果已按上述调整仍提示端口丢失，请同时检查站点是否开启了「传递后端域名」，或自定义请求头中是否额外配置了不带端口的 `X-Forwarded-Host`。
+:::
