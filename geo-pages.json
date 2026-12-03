@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-01T09:44:32.574Z"
+      "lastmod": "2026-12-03T01:14:40.906Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-01T09:44:32.574Z"
+      "lastmod": "2026-12-03T01:14:40.906Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -88,7 +88,7 @@
       "url": "https://doc.samwaf.com/en/faq/",
       "title": "Common Issues",
       "description": "Common Issues: In the command examples below, the executable name (e.g. SamWaf64 / SamWaf64.exe ) depends on the build you actually downloaded. Common when SamWaf and the web application server run on the same machine. Move the existing…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-03T01:14:16.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/",
@@ -490,7 +490,7 @@
       "url": "https://doc.samwaf.com/faq/",
       "title": "常见问题",
       "description": "常见问题：下文命令示例中的可执行文件名（如 SamWaf64 / SamWaf64.exe ）以你实际下载的版本为准。 常见于 SamWaf 与 Web 应用服务器在同一台服务器的情况。需要把原 Web 服务占用的 80 / 443 改到其他端口，再让 SamWaf 监听 80 / 443 做前置代理。",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-03T01:14:16.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/",
