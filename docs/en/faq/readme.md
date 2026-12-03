@@ -179,6 +179,49 @@ package exported from System Management -> Run Diagnostics.
 
 ---
 
+### 2.6 Login Fails with "Request Expired" / Clock Skew Exceeds 5 Minutes
+
+The admin console API enables replay protection by default, requiring the **client browser** and the **SamWaf server** to stay within **±5 minutes** in UTC Unix time. If the clock skew exceeds 5 minutes, login and all management API calls are rejected — **reinstalling SamWaf will not resolve it**.
+
+**Common causes**:
+
+- NTP time synchronization is disabled on the server or local machine and the clock drifted by more than 5 minutes.
+- **Linux timezone / RTC mismatch (very common)**: the server OS timezone is set to `UTC`, while the clock was manually set to local wall-clock time (for example UTC+8), making the Unix timestamp off by 8 hours even though the printed local time looks close.
+
+**Quick check**:
+
+1. Run on the server:
+
+```bash
+date -u
+date +%s
+timedatectl
+```
+
+2. Open browser DevTools (`F12` -> Console) and run:
+
+```js
+Math.floor(Date.now() / 1000)
+```
+
+3. Compare the two Unix timestamps. If the absolute difference exceeds `300` seconds, you have a clock skew. You can also search the SamWaf runtime log for `防重放时间校验未通过` to inspect the exact `diff_sec` value.
+
+**How to fix**:
+
+- **Linux server**: set the correct timezone and enable NTP sync:
+
+```bash
+timedatectl set-timezone Asia/Shanghai   # replace with your timezone
+timedatectl set-ntp true
+```
+
+  (If `systemd-timesyncd` is not used, sync via `chronyc makestep` or `ntpdate`.)
+- **Windows**: open **Settings -> Time & language -> Date & time**, enable **Set time automatically**, and click **Sync now**.
+
+Refresh the login page after syncing the clock.
+
+---
+
 ## 3. Admin Console Configuration
 
 ### 3.1 Change the Management Port
