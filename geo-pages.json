@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-03T01:36:13.222Z"
+      "lastmod": "2026-12-03T05:57:53.690Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-03T01:36:13.222Z"
+      "lastmod": "2026-12-03T05:57:53.690Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -352,7 +352,7 @@
       "url": "https://doc.samwaf.com/en/guide/Rule.html",
       "title": "Protection Rules",
       "description": "Protection Rules: Select the desired feature value, turn on the \"Quick Add Rule\" switch, and click on a blank space. Currently, the following data can be identified:",
-      "lastmod": "2026-10-21T03:26:36.000Z"
+      "lastmod": "2026-12-03T05:57:27.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/RunDiagnostic.html",
@@ -754,7 +754,7 @@
       "url": "https://doc.samwaf.com/guide/Rule.html",
       "title": "防护规则",
       "description": "防护规则：选中需要处理的特征值，打开开关 ”快捷加入规则“，选择后点击空白处即可。 当前操作便捷性还不是太方便使用, 推荐使用脚本方式",
-      "lastmod": "2026-10-21T03:26:36.000Z"
+      "lastmod": "2026-12-03T05:57:27.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/RunDiagnostic.html",
