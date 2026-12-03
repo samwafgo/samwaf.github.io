@@ -199,6 +199,7 @@ The action taken when a rule matches is expressed via an action function in the 
 | Block | `RF.Deny();` | Block the request and return the block page (default; omitting the action equals block) |
 | Allow | `RF.Allow();` | Not blocked by custom rules on match, but later checks (SQLI/XSS/CC, etc.) still run |
 | Allow and skip given checks | `RF.Allow("CC","AI");` | Allow and skip the detection modules listed in the parentheses |
+| Allow and skip given fields | `RF.AllowField("SQLI","pass");` | Allow and skip only the named parameters/fields for a specific module while keeping all other parameters checked (Manual Code editing) |
 | Allow all | `RF.AllowAll();` | Allow and skip all subsequent checks, straight to the backend |
 | Log only | `RF.Log();` | Only log on match, do not block; used for canary observation of new rules |
 | Ban | `RF.Ban(10);` | Block the current request and temporarily ban the client IP on the current host for the given minutes (a positive integer). Bans are managed under "Website Protection → IP Ban"; an existing ban is not extended |
@@ -257,7 +258,38 @@ When multiple rules match with conflicting actions, the **higher salience wins**
 
 <!-- Image: Hit action selection -->
 
-### 7.2 Priority Between Site Rules and Global Rules
+### 7.2 Field-Level Exemption (RF.AllowField)
+
+When a password field on a login endpoint or a rich-text parameter contains special characters (such as `!@#&^` or `/*`) that trigger false positives, and you do not want to disable SQLi/XSS protection for the whole site or the entire URL, use `RF.AllowField` to exempt specific fields under a URL condition and detection module:
+
+```
+RF.AllowField("MODULE", "field1", ["field2"...])
+```
+
+- **Supported modules**: Only the 4 modules that inspect per parameter/field — `SQLI`, `XSS`, `RCE`, and `DIR` (case-insensitive).
+- **Scope**: Applies to **GET query parameters, POST `application/x-www-form-urlencoded` forms, multipart text fields, and JSON body fields** (field names are matched case-insensitively).
+- **Isolation**: Only the listed fields are skipped; **all other parameters in the same request are still inspected**, and **other detection modules are unaffected** (e.g., exempting `pass` for `SQLI` still inspects `pass` for XSS and RCE).
+
+Example — skip SQL injection checks only for `pass` and `old_pass` on the login endpoint while keeping `name`, `code`, and other parameters protected:
+
+```
+rule Rlogin_pass_allow "Skip SQLi on login password fields" salience 10 {
+    when
+        MF.URL.Contains("/api/Login") == true
+    then
+        RF.AllowField("SQLI", "pass", "old_pass");
+        Retract("Rlogin_pass_allow");
+}
+```
+
+Usage notes & constraints:
+
+- Every argument must be a quoted string literal; empty field names and wildcard `*` are rejected (use `RF.Allow("SQLI")` explicitly to skip the whole module), with up to 50 fields per call.
+- Multiple `RF.AllowField(...)` calls (or combining with `RF.Allow(...)`) are allowed in the same `then` block and merged as a union; mixing with `RF.Deny()`, `RF.Ban()`, or `RF.Log()` is rejected on validation.
+- When a request has malformed or ambiguous framing (such as invalid `%` escapes, multiple `Content-Type` headers, malformed multipart, or truncated oversized JSON), field-level exemptions do not apply and full fallback inspection runs.
+- Just like `RF.Allow`, set **Rule Chain Mode** to **Rule First (`rule_chain_mode=1`)** so `RF.AllowField` runs before SQLI / XSS / RCE / DIR checks.
+
+### 7.3 Priority Between Site Rules and Global Rules
 
 A rule can be attached to **one specific site**, or to the **Global Site** (applies to every site). When a request matches both a site rule and a global rule, the two are **arbitrated together by salience**:
 
@@ -314,5 +346,4 @@ The AI parameters (API URL / Model / Key) can also be configured on the **System
 
 ::: tip
 The browser **request timeout** can be adjusted under **Settings → General** at the top-right (applies to the current browser only). Long-running requests like AI generation use a longer timeout automatically and are not limited by this value.
-:::
 :::
