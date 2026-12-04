@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-04T08:18:36.965Z"
+      "lastmod": "2026-12-04T08:31:12.645Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-04T08:18:36.965Z"
+      "lastmod": "2026-12-04T08:31:12.645Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -477,8 +477,8 @@
     {
       "url": "https://doc.samwaf.com/en/quickstart/supported-systems.html",
       "title": "Supported Systems",
-      "description": "Supported Systems: See Quick Start for packages, images, and startup commands. An unlisted version is not necessarily unsupported. Test SamWaf in your environment before deploying. To help expand this list, share the full OS version, CPU…",
-      "lastmod": "2026-12-04T08:17:37.000Z"
+      "description": "Supported Systems: See Quick Start for packages, images, and startup commands. An unlisted version is not necessarily unsupported. Test SamWaf in your environment before deploying. Feel free to share the full OS version and CPU…",
+      "lastmod": "2026-12-04T08:30:44.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/quickstart/Update.html",
@@ -885,8 +885,8 @@
     {
       "url": "https://doc.samwaf.com/quickstart/supported-systems.html",
       "title": "支持的系统",
-      "description": "支持的系统：未列出的版本不代表不支持；部署前请在自己的环境中试跑。欢迎通过 GitHub 或 Gitee 补充你实际用过的 操作系统完整版本、CPU 架构、SamWaf 版本、部署方式和运行结果 。",
-      "lastmod": "2026-12-04T08:17:37.000Z"
+      "description": "支持的系统：未列出的版本不代表不支持；部署前请在自己的环境中试跑。欢迎补充你实际用过的操作系统完整版本、CPU 架构。",
+      "lastmod": "2026-12-04T08:30:44.000Z"
     },
     {
       "url": "https://doc.samwaf.com/quickstart/Update.html",
