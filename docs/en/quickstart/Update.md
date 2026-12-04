@@ -1,5 +1,58 @@
 # Version Releases
 
+## 20261203 (v1.3.25-beta.14)
+
+Changes since **v1.3.25-beta.13**.
+
+### Added
+
+- **[Config Backup](../guide/ConfigBackup.md)** exports selected modules to an encrypted `.samwafconfig` file for migration between SQLite, MySQL, and PostgreSQL instances. Super administrators can run a read-only preflight under **System Settings → Config Backup** before choosing a merge or overwrite import. A successful import reloads the affected settings. The destination keeps the last five encrypted pre-import rollback snapshots.
+- **Custom response headers** now support a Delete action that removes a selected header from proxied responses site-wide or on matching paths. The new global `xss_protection_header` setting controls the `X-XSS-Protection` header added by SamWaf.
+- **[File Management](../guide/FileManage.md)** can select eligible log files across pages and delete up to 500 at once, with details for individual failures. Filtered counts, pagination, and sorting have also been fixed. Deleting the main log database file causes SamWaf to recreate it empty.
+- **[Risk Logs](../guide/AttackLog.md)** can sort entries grouped by source IP across all results by block count, first access time, or latest access time. The default order is newest access first.
+- **[Data Retention](../guide/DataRetention.md)** shows statistics database storage and space warnings. You can run enabled retention policies on demand for all applicable tables or a single table. SQLite can compact the statistics database to free disk space. PostgreSQL can reclaim space for reuse within the database.
+
+### Protection and origin handling
+
+- **File uploads and binary request bodies** are handled according to their content type. Standard text detectors inspect individual multipart text fields, while the upload detector handles files. This reduces false positives on images and attachments. The `sqli_fp_exclude` option in Parameter Settings supports fingerprint exclusions for recurring SQL injection false positives and is empty by default.
+- **URL query parameters** are inspected individually for SQL injection and XSS. In Rule First mode, custom rules can use [`RF.AllowField`](../guide/Rule.md) to exempt specific query, form, or JSON fields from SQL injection, XSS, command execution, or directory traversal checks. Other fields in the same request are still inspected.
+- **[Custom blocking pages](../guide/BlockingPage.md)** offer a WAF Blocks Only priority that preserves origin responses with the same status, even when their bodies are empty. New general-purpose 403 templates use this priority by default. New general-purpose templates for other status codes prefer the origin response, and attack-specific templates apply only to WAF blocks. Existing templates keep their settings and can be reviewed using the origin 403 indicator in the list.
+- **IPv6 origins** receive improved address validation across sites, path routing, and load balancing. The fixes cover IPv6 proxying, upstream Host handling, health checks, and [website diagnostics](../guide/WebsiteDiagnostic.md). Enter the port in the dedicated backend port field. The console also displays IPv6 addresses without duplicate brackets.
+- **Threat intelligence blocks** identify the source feed in WAF logs and IP tags. [IP Policy Match Lookup](../guide/IPLookup.md) covers firewall-only feeds and can show applicable automatic exclusions, disabled-feed snapshots, and historical tags.
+
+### Operations and fixes
+
+- **[CC threshold recommendations](../guide/CC.md)** scan recent access logs first. If the scan reaches a time or volume limit, it can still recommend a threshold from sufficient samples and reports the coverage and reason the scan stopped. If the sample is too small, it provides a suggested starting value.
+- **Startup cleanup and statistics** use less disk I/O when purging historical IP tags and batch statistics writes to reduce database work during startup and scheduled collection.
+- **[Notification subscriptions and templates](../guide/NotifySubscription.md)** now retain the most recently edited subscription on upgrade when a channel has duplicates for the same event type. Delivery also deduplicates by channel. DingTalk Markdown messages include the title in the body. Built-in attack alerts show IP geolocation when available. Custom templates can use `{{.Location}}` for geolocation and `{{.Ip}}` for the IP address.
+- **Notifications and runtime logs** now record the delivery outcome, channel, and event type for regular notifications and subscription tests. Error and fatal entries are no longer written twice outside debug mode. The channel list flags channels with no subscriptions and offers a quick way to subscribe.
+- **Console clock-skew messages** prompt operators to synchronize clocks when the device running the browser and the SamWaf server are more than five minutes apart. The runtime log records the difference in seconds.
+- **Build and release automation** uses improved Ubuntu package mirror fallback and retry handling, with fewer cross-compilation dependencies. Docker smoke tests wait for the new image to become ready. Downloading release artifacts for checksum generation and uploading the checksum file both retry on transient failures.
+
+<!-- upgrade-notes:v1.3.25-beta.14:start -->
+Download [SamWaf v1.3.25-beta.14](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.14) · [all releases](https://github.com/samwafgo/SamWaf/releases)
+
+Upgrade Notes
+
+- Content-type-aware inspection for file uploads and binary bodies, plus SQLi fingerprint exclusions　[Notice]
+
+Full text of each item (what changes if you act, what it costs if you don't, how to revert) lives in the console under System - Upgrade Notes: [Upgrade Notes](https://doc.samwaf.com/en/guide/UpgradeNotice.html)
+
+Thanks to the following contributors (in no particular order)
+
+@bob-vip, @BressaGit, @chankey-7, @feihongxiansen（[GitHub](https://github.com/feihongxiansen) · [Gitee](https://gitee.com/FeiHongXianSen)）, @Magician-Sun, @wxf26054, @zhilangtaosha（[GitHub](https://github.com/zhilangtaosha) · [Gitee](https://gitee.com/zhilangtaosha)）
+<!-- upgrade-notes:v1.3.25-beta.14:end -->
+
+## 20261127 (v1.3.25-beta.13)
+
+<!-- upgrade-notes:v1.3.25-beta.13:start -->
+Download [SamWaf v1.3.25-beta.13](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.13) · [all releases](https://github.com/samwafgo/SamWaf/releases)
+
+Thanks to the following contributors (in no particular order)
+
+@kta1kri, @wishday（[GitHub](https://github.com/wishday) · [Gitee](https://gitee.com/wishday)）
+<!-- upgrade-notes:v1.3.25-beta.13:end -->
+
 ## 20261118 (v1.3.25-beta.12)
 
 Changes since **v1.3.25-beta.11**.

@@ -1,5 +1,58 @@
 # 版本发布
 
+## 20261203 (v1.3.25-beta.14)
+
+本节记录相对 **v1.3.25-beta.13** 的变化。
+
+### 新增
+
+- **[配置备份与迁移](../guide/ConfigBackup.md)**支持按模块加密导出 `.samwafconfig` 文件，可在 SQLite、MySQL 和 PostgreSQL 实例之间迁移业务配置。超级管理员可在「系统设置 → 配置备份」先执行只读预检，再选择合并或覆盖导入。导入成功后重载相关配置。目标实例会在导入前自动保存加密回滚快照，保留最近 5 份。
+- **自定义响应头**支持「删除」动作，可按整站或匹配路径移除代理响应中的指定头。新增全局参数 `xss_protection_header`，用于控制 SamWaf 设置的 `X-XSS-Protection` 响应头。
+- **[文件管理](../guide/FileManage.md)**支持跨页勾选可删除的日志文件，单次最多删除 500 个，并显示逐项失败原因。筛选后的总数、分页和排序也已修正。删除主日志数据库文件后，系统会重建一个空日志库。
+- **[风险日志](../guide/AttackLog.md)**按来源 IP 汇总的列表支持按阻止数量、首次访问时间或最新访问时间排序，排序覆盖整个查询结果，默认按最新访问时间倒序。
+- **[数据保留策略](../guide/DataRetention.md)**新增统计库容量和空间告警，可立即按已启用的保留策略清理全部适用表或指定表。SQLite 可压缩统计库并释放磁盘空间，PostgreSQL 可回收空间供数据库复用。
+
+### 防护与回源
+
+- **上传和二进制请求体**按内容类型分流检测。常规文本检测逐项处理 multipart 文本字段，文件内容交由文件上传检测处理，减少图片和附件上传的误报。遇到稳定的 SQL 注入误报时，可在「参数设置」用 `sqli_fp_exclude` 按指纹配置豁免，默认留空。
+- **URL 查询参数**由 SQL 注入和 XSS 检测逐项检查。「规则优先」模式下，自定义规则支持 [`RF.AllowField`](../guide/Rule.md)，可为查询参数、表单或 JSON 中的指定字段设置检测豁免，同一请求中的其他字段继续检测。支持 SQL 注入、XSS、命令执行和目录穿越检测。
+- **[自定义拦截响应](../guide/BlockingPage.md)**新增「仅用于WAF拦截」优先级，保留源站返回的同状态码响应，包括空正文。新建通用 403 模板默认采用这一优先级，新建其他状态码的通用模板默认优先使用后端响应，攻击专属模板固定用于 WAF 拦截。已有模板保留原设置，可通过列表中的「同时接管源站403」标记检查。
+- **IPv6 回源**完善网站、路径路由和负载均衡的后端地址校验，修正 IPv6 代理转发、回源 Host、健康检测和[网站访问诊断](../guide/WebsiteDiagnostic.md)。保存配置时，端口应填写在独立的后端端口字段。管理界面也修正了 IPv6 地址重复显示方括号的问题。
+- **威胁情报拦截**的 WAF 日志和 IP 标签会显示订阅源名称。[IP 策略命中查询](../guide/IPLookup.md)覆盖仅在系统防火墙生效的渠道，并可查看适用的自动豁免、停用渠道快照和历史标签。
+
+### 运维优化与修正
+
+- **[CC 阈值推荐](../guide/CC.md)**优先读取较新的历史访问日志。达到耗时或扫描量上限时，样本充足即可给出推荐值，结果会说明实际覆盖时长和截断原因。样本不足时提供参考起步值。
+- **启动清理与统计写入**减少了历史 IP 标签清理时的磁盘读写，并将统计数据改为批量写入，降低启动和定时统计的数据库开销。
+- **[通知订阅与模板](../guide/NotifySubscription.md)**修正同一渠道重复订阅同一消息类型的问题，升级时保留最近编辑的一条，发送时也按渠道去重。钉钉 Markdown 通知会在正文显示标题。内置攻击告警在可查询时显示 IP 归属地，自定义模板可用 `{{.Location}}` 显示归属地，`{{.Ip}}` 输出纯 IP。
+- **通知与运行日志**现在记录日常通知和订阅测试的发送结果、渠道及消息类型，修正非调试模式下错误及致命级别日志重复写入的问题。通知渠道列表会提示尚未订阅的渠道，并提供快捷订阅入口。
+- **管理端时间偏差提示**会在浏览器所在设备与 SamWaf 服务器的系统时间相差超过 5 分钟时提示校时，运行日志会记录偏差秒数。
+- **构建和发布流程**改进 Ubuntu 构建依赖的镜像源回退与重试，精简交叉编译依赖。Docker 发布验证改为等待本次镜像就绪。生成校验清单所需的发布包下载及清单上传，也会在暂时失败时重试。
+
+<!-- upgrade-notes:v1.3.25-beta.14:start -->
+Download [SamWaf v1.3.25-beta.14](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.14) · [全部版本](https://github.com/samwafgo/SamWaf/releases)
+
+升级须知
+
+- 文件上传与二进制请求体按内容类型分流检测，支持 SQL 注入指纹豁免　[知悉]
+
+每条的完整说明（做了 / 不做的区别、怎么撤销）见站内「系统设置 → 升级须知」： [升级须知](https://doc.samwaf.com/guide/UpgradeNotice.html)
+
+感谢以下贡献者（排名不分先后）
+
+@bob-vip, @BressaGit, @chankey-7, @feihongxiansen（[GitHub](https://github.com/feihongxiansen) · [Gitee](https://gitee.com/FeiHongXianSen)）, @Magician-Sun, @wxf26054, @zhilangtaosha（[GitHub](https://github.com/zhilangtaosha) · [Gitee](https://gitee.com/zhilangtaosha)）
+<!-- upgrade-notes:v1.3.25-beta.14:end -->
+
+## 20261127 (v1.3.25-beta.13)
+
+<!-- upgrade-notes:v1.3.25-beta.13:start -->
+Download [SamWaf v1.3.25-beta.13](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.13) · [全部版本](https://github.com/samwafgo/SamWaf/releases)
+
+感谢以下贡献者（排名不分先后）
+
+@kta1kri, @wishday（[GitHub](https://github.com/wishday) · [Gitee](https://gitee.com/wishday)）
+<!-- upgrade-notes:v1.3.25-beta.13:end -->
+
 ## 20261118 (v1.3.25-beta.12)
 
 本节记录相对 **v1.3.25-beta.11** 的变化。
