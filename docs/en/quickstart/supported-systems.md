@@ -25,4 +25,4 @@ See [Quick Start](./readme.md) for packages, images, and startup commands.
 | Alpine Linux 3.24.4 | x86_64 |
 | openEuler 24.03 LTS-SP3 (container only) | x86_64 |
 
-An unlisted version is not necessarily unsupported. Test SamWaf in your environment before deploying. To help expand this list, share the **full OS version, CPU architecture, SamWaf version, deployment method, and results** on [GitHub](https://github.com/samwafgo/SamWaf/issues) or [Gitee](https://gitee.com/samwaf/SamWaf/issues).
+An unlisted version is not necessarily unsupported. Test SamWaf in your environment before deploying. Feel free to share the full OS version and CPU architecture you’ve used.

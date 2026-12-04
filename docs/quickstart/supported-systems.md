@@ -25,4 +25,4 @@
 | Alpine Linux 3.24.4 | x86_64 |
 | openEuler 24.03 LTS-SP3（仅容器） | x86_64 |
 
-未列出的版本不代表不支持；部署前请在自己的环境中试跑。欢迎通过 [GitHub](https://github.com/samwafgo/SamWaf/issues) 或 [Gitee](https://gitee.com/samwaf/SamWaf/issues) 补充你实际用过的**操作系统完整版本、CPU 架构、SamWaf 版本、部署方式和运行结果**。
+未列出的版本不代表不支持；部署前请在自己的环境中试跑。欢迎补充你实际用过的操作系统完整版本、CPU 架构。
