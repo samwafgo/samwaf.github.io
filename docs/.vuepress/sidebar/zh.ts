@@ -132,6 +132,10 @@ export const zhSidebar = sidebar({
             link: "/quickstart/readme.md",
         },
         {
+            text: "支持的系统",
+            link: "/quickstart/supported-systems.md",
+        },
+        {
             text: "小皮面板安装",
             link: "/quickstart/xppanel-install.md",
         },

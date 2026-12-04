@@ -6,6 +6,8 @@
 
 ## 1.选择并下载版本
 
+下载前请查看[支持的系统](./supported-systems.md)，按操作系统、CPU 架构和部署方式选择安装包或镜像。
+
 | 发布渠道 | 当前版本 | 适用场景 | 下载 |
 | --- | --- | --- | --- |
 | 正式版 | <Badge text="v1.3.24" type="tip" /> | 希望使用正式发布版本的用户 | [GitHub 下载](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.24) · [Gitee 下载](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.24) |
@@ -51,10 +53,7 @@ SamWaf64.exe install && SamWaf64.exe start
 SamWaf64.exe stop && SamWaf64.exe uninstall
 ```
 
-
-
-PS:
-注意从v1.3.7-beta.1 开始如果是windows server 2008r2 的系统请下载 SamWaf64ForWin7Win8Win2008.exe 使用。
+使用 Windows 旧系统兼容版时，请将上面命令中的 `SamWaf64.exe` 替换为 `SamWaf64ForWin7Win8Win2008.exe`。选包说明见[支持的系统](./supported-systems.md)。
 
 @tab Linux Arm64
 Linux Arm64架构请下载对应的文件 SamWaf_Linux_arm64.v*.tar.gz
@@ -62,6 +61,19 @@ Linux Arm64架构请下载对应的文件 SamWaf_Linux_arm64.v*.tar.gz
 ```
 ./SamWafLinuxArm64 install && ./SamWafLinuxArm64 start
 ```
+
+@tab macOS
+
+下载与 Mac 芯片匹配的压缩包，在终端进入解压后的目录并运行：
+
+```bash
+# Intel 芯片（x86_64）
+./SamWafDarwinAmd64
+
+# Apple 芯片（arm64）
+./SamWafDarwinArm64
+```
+
 @tab Docker
 镜像见 [Docker Hub](https://hub.docker.com/r/samwaf/samwaf)。下方命令使用正式版通道 `samwaf/samwaf`（即 `:latest`）；如需指定上表中的测试版，将镜像名替换为 `samwaf/samwaf:v1.3.25-beta.14`。后续升级时，`docker pull` 与 `docker run`（或 Compose 配置）应使用同一个标签。
 

@@ -7,6 +7,8 @@
 
 ## 1. Choose and download a version
 
+Check [Supported Systems](./supported-systems.md) before downloading. Choose a package or image that matches your operating system, CPU architecture, and deployment method.
+
 | Release channel | Current version | When to choose it | Download |
 | --- | --- | --- | --- |
 | Stable | <Badge text="v1.3.24" type="tip" /> | You prefer a stable release | [GitHub download](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.24) · [Gitee download](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.24) |
@@ -53,8 +55,7 @@ SamWaf64.exe install && SamWaf64.exe start
 SamWaf64.exe stop && SamWaf64.exe uninstall
 ``` 
 
-PS:
-Note that starting from version v1.3.7-beta.1, if your system is Windows Server 2008 R2, please download SamWaf64ForWin7Win8Win2008.exe to use.
+If you use the Windows legacy build, replace `SamWaf64.exe` with `SamWaf64ForWin7Win8Win2008.exe` in the commands above. See [Supported Systems](./supported-systems.md) to choose the right build.
 
 @tab Linux Arm64
 For Linux Arm64 architecture, please download the corresponding file SamWaf_Linux_arm64.v*.tar.gz
@@ -62,6 +63,19 @@ For Linux Arm64 architecture, please download the corresponding file SamWaf_Linu
 ```
 ./SamWafLinuxArm64 install && ./SamWafLinuxArm64 start
 ```
+
+@tab macOS
+
+Download the archive for your Mac’s chip, then open the extracted directory in a terminal and run the matching command:
+
+```bash
+# Intel (x86_64)
+./SamWafDarwinAmd64
+
+# Apple silicon (arm64)
+./SamWafDarwinArm64
+```
+
 @tab Docker
 Images are available on [Docker Hub](https://hub.docker.com/r/samwaf/samwaf). The commands below use the stable channel, `samwaf/samwaf` (equivalent to `:latest`). To select the beta listed above, replace the image name with `samwaf/samwaf:v1.3.25-beta.14`. When upgrading, use the same tag in `docker pull` and `docker run` (or your Compose configuration).
 

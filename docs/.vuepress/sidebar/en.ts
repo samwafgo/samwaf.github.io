@@ -132,6 +132,10 @@ export const enSidebar = sidebar({
             link: "/en/quickstart/readme.md",
         },
         {
+            text: "Supported Systems",
+            link: "/en/quickstart/supported-systems.md",
+        },
+        {
             text: "XPPanel Deploy",
             link: "/en/quickstart/xppanel-install.md",
         },
