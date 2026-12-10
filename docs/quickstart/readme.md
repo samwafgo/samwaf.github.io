@@ -10,7 +10,7 @@
 
 | 发布渠道 | 当前版本 | 适用场景 | 下载 |
 | --- | --- | --- | --- |
-| 正式版 | <Badge text="v1.3.24" type="tip" /> | 希望使用正式发布版本的用户 | [GitHub 下载](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.24) · [Gitee 下载](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.24) |
+| 正式版 | <Badge text="v1.3.25" type="tip" /> | 希望使用正式发布版本的用户 | [GitHub 下载](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25) · [Gitee 下载](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.25) |
 | 测试版（Beta） | <Badge text="v1.3.25-beta.14" type="warning" /> | 希望提前体验最新功能与修正，并参与验证的用户 | [GitHub 下载](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.14) · Gitee 暂无该版本 |
 
 请按需要自行选择正式版或测试版，并下载对应操作系统与架构的安装包。测试版的更新内容与升级注意事项见[版本发布](./Update.md)。已有部署升级前请备份配置与数据，并先在测试环境验证。

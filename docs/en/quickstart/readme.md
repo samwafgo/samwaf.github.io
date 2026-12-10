@@ -11,7 +11,7 @@ Check [Supported Systems](./supported-systems.md) before downloading. Choose a p
 
 | Release channel | Current version | When to choose it | Download |
 | --- | --- | --- | --- |
-| Stable | <Badge text="v1.3.24" type="tip" /> | You prefer a stable release | [GitHub download](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.24) · [Gitee download](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.24) |
+| Stable | <Badge text="v1.3.25" type="tip" /> | You prefer a stable release | [GitHub download](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25) · [Gitee download](https://gitee.com/samwaf/SamWaf/releases/tag/v1.3.25) |
 | Beta | <Badge text="v1.3.25-beta.14" type="warning" /> | You want to try the latest features and fixes and help test them | [GitHub download](https://github.com/samwafgo/SamWaf/releases/tag/v1.3.25-beta.14) · Pending on Gitee |
 
 Choose either channel and download the package for your operating system and architecture. See [Version Releases](./Update.md) for beta changes and upgrade notes. Before upgrading an existing deployment, back up your configuration and data and verify the release in a staging environment.
