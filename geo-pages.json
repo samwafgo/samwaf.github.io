@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-04T08:31:12.645Z"
+      "lastmod": "2026-12-10T10:10:25.103Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-04T08:31:12.645Z"
+      "lastmod": "2026-12-10T10:10:25.103Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -472,7 +472,7 @@
       "url": "https://doc.samwaf.com/en/quickstart/",
       "title": "Quick Start",
       "description": "Quick Start: It is strongly recommended to fully test in a staging environment before deploying to production. Please report any issues promptly. Check Supported Systems before downloading. Choose a package or image that matches your…",
-      "lastmod": "2026-12-04T08:17:37.000Z"
+      "lastmod": "2026-12-10T10:09:54.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/quickstart/supported-systems.html",
@@ -483,8 +483,8 @@
     {
       "url": "https://doc.samwaf.com/en/quickstart/Update.html",
       "title": "Version Releases",
-      "description": "Version Releases: Changes since v1.3.25-beta.13 . Download SamWaf v1.3.25-beta.14 · all releases",
-      "lastmod": "2026-12-04T03:03:51.000Z"
+      "description": "Version Releases: Thanks to the following contributors (in no particular order) @bob-vip, @BressaGit, @chankey-7, @Double-Click-ERP, @Ebxh, @feihongxiansen, @HiNandy, @hlwen, @iq001, @kta1kri, @Lvshujun0918, @Magician-Sun, @wishday,…",
+      "lastmod": "2026-12-10T10:09:54.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/quickstart/xppanel-install.html",
@@ -880,7 +880,7 @@
       "url": "https://doc.samwaf.com/quickstart/",
       "title": "快速上手",
       "description": "快速上手：强烈建议您在测试环境测试充分在上生产，如遇到问题请及时反馈 下载前请查看 支持的系统 ，按操作系统、CPU 架构和部署方式选择安装包或镜像。",
-      "lastmod": "2026-12-04T08:17:37.000Z"
+      "lastmod": "2026-12-10T10:09:54.000Z"
     },
     {
       "url": "https://doc.samwaf.com/quickstart/supported-systems.html",
@@ -891,8 +891,8 @@
     {
       "url": "https://doc.samwaf.com/quickstart/Update.html",
       "title": "版本发布",
-      "description": "版本发布：本节记录相对 v1.3.25-beta.13 的变化。 Download SamWaf v1.3.25-beta.14 · 全部版本",
-      "lastmod": "2026-12-04T03:03:51.000Z"
+      "description": "版本发布：@bob-vip, @BressaGit, @chankey-7, @Double-Click-ERP, @Ebxh, @feihongxiansen, @HiNandy, @hlwen, @iq001, @kta1kri, @Lvshujun0918, @Magician-Sun, @wishday,…",
+      "lastmod": "2026-12-10T10:09:54.000Z"
     },
     {
       "url": "https://doc.samwaf.com/quickstart/xppanel-install.html",
