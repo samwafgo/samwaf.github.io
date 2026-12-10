@@ -7,41 +7,84 @@ Important Notes
 2. Enabled valid `Host` entries in website Custom Request Headers now take effect ahead of "Pass backend domain". Bound domains also follow the site's HTTP-to-HTTPS redirect setting; ensure your TLS certificates cover all bound domains before upgrading.
 3. Alerts from built-in detectors (Bot, SQL injection, XSS, Scanner, RCE, and Directory Traversal) now route to the "Attack Info" subscription category. Review your subscriptions if you previously enabled only "Rule Trigger".
 4. Write operations for websites, path rules, load balancing, site groups, batch tasks, and website imports require the Security Admin or Super Admin role. Newly added or changed static site/path directories must be under `data/static_site` or `security.static_site_allowed_dirs` in `conf/config.yml` (existing unchanged directories keep working).
-5. The IP Blacklist is now WAF-layer only, while system-layer blocking is consolidated under global "Firewall IP Block" (rejecting whole-network CIDRs). Custom blocking pages add a "WAF Blocks Only" priority so new general-purpose 403 templates no longer override origin 403 responses by default.
+5. The IP Blacklist is now WAF-layer only, while system-layer blocking is consolidated under global "Firewall IP Block" (rejecting whole-network CIDRs). Custom blocking pages add a "WAF Blocks Only" (`waf_only`) priority so new general-purpose 403 templates no longer override origin 403 responses by default.
 6. Full item-by-item upgrade notices (including impact and revert steps) are available after upgrading under **System Settings → Upgrade Notes**: [Upgrade Notes](../guide/UpgradeNotice.md).
 
 Added
-- **Tiered Log Storage & Monthly Partitioning**: Split narrow access logs (`access_log`), security events (`security_event`), and payloads (`event_payload`) with monthly partitioning and whole-partition expiration (enabling automatic archive cleanup on MySQL/PostgreSQL); queries auto-route across partitions with cross-partition visit ID lookup, URL keyword filtering, source-IP log exclusion, and per-minute folding of repeated security events
-- **Source & Path Analysis, IP Watchlist & Unified Log Export**: Added Source & Path Analysis, IP Watchlist for full request capture, and background log export tasks supporting JSONL / CSV / encrypted SQLite ZIP packages across SQLite, MySQL, and PostgreSQL
-- **Rule-Based CC Protection & Emergency Mode**: Upgraded CC protection to a multi-rule engine supporting forward-DNS-verified crawler exemptions, post-challenge pass-through without repeated prompts, and one-click Emergency Mode for site-wide human verification
-- **[Config Backup & Migration](../guide/ConfigBackup.md)**: Export 7 configuration groups into an encrypted `.samwafconfig` archive (Argon2id + AES-256-GCM) with a 3-step import wizard (Unlock → Dry-Run Preview → Atomic Import), 5 automatic local rollback snapshots, and cross-engine migration across SQLite, MySQL, and PostgreSQL
-- **[Security Operations Report Center](../guide/SecurityReport.md)**: Generate scheduled or on-demand daily, weekly, and monthly single-file offline HTML reports with preview, download, and subscription summary delivery
-- **Precision Detection & Custom Rule Enhancements**: Content-type-aware demuxing for file uploads and binary bodies with `sqli_fp_exclude` fingerprint exclusions; per-parameter query inspection for SQLi/XSS; field-level exemption `RF.AllowField` and temporary IP ban actions in custom rules; stronger CAPTCHA behavioral verification
-- **Site Management & Diagnostics**: Added website groups, per-port protocol selection, pre-save manual health check testing, staged [Website Access Diagnostics](../guide/WebsiteDiagnostic.md), global unmatched-site and origin-unavailable custom pages, custom response header Delete action and `xss_protection_header` toggle, plus website password access session lifetime, online session management, path scoping, and password-free IP groups
-- **Tunnel Protection & List Controls**: Added per-tunnel country rules and dynamic DNS allowlists, per-entry enable switches for IP/URL allow/block lists, global Firewall IP Blocking, and secondary confirmation for whole-network WAF rules
-- **Local CLI & Console Usability**: Added Cobra-based local CLI (`apikey init`, `site list/get/apply/delete/start/stop`), shared custom admin title, 8-stage real-time upgrade progress bar, bilingual upgrade dialogs, application management setup guidance, multi-page batch file deletion, stats DB cleanup/compaction, and full-result sorting in risk logs
-- **Notifications & ACME Enhancements**: Added rule-name exclusion in notification subscriptions, ServerChan Max (`scx-`) SendKey routing, intranet webhook allowlisting via `security.outbound_allowed_hosts` in `conf/config.yml`, and configurable timeout/retry for ACME CA directory requests
+- Added website grouping
+- Added path-scoped protection and password-free IP groups for website password access (Thanks to 云知)
+- Added an active manual health-check test button in the website editor (Thanks to @1091198228)
+- Added global custom response template support for unmatched websites (Thanks to @wxf26054)
+- Added customizable admin login page title
+- Added per-entry enable/disable switches for IP/URL allowlists and blocklists (Thanks to @hjpc)
+- Added automatic IP banning via custom protection rules (Thanks to @zhuquehxb)
+- Added URL keyword filtering in Access Logs (Thanks to @HiNandy)
+- Added [Website Access Diagnostics](../guide/WebsiteDiagnostic.md)
+- Added unified background log export
+- Enhanced local CLI commands for automated testing and site management
+- Added rule-based exclusions for notification subscriptions (Thanks to @feihongxiansen)
+- Added customizable origin-unavailable response pages (Thanks to 快乐柠檬王)
+- Added NetAPI Honeypot feed to Threat Intelligence IP subscriptions (Thanks to @slavaolesik)
+- Added dynamic DNS IP allowlists and geo/country rules for Tunnel protection (Thanks to DEV)
+- Added `waf_only` ("WAF Blocks Only") priority to custom blocking pages
+- Added column header sorting in Risk Logs to quickly find top attacking IPs (Thanks to @wxf26054)
+- Added multi-page batch selection and deletion in File Management (Thanks to @wxf26054)
+- Added header deletion action in custom response headers
+- Added [Config Backup & Migration](../guide/ConfigBackup.md) and [Security Operations Report Center](../guide/SecurityReport.md)
 
 Fixed
-- Fixed truncated allowed large uploads, custom origin Host application, bound-domain HTTPS redirects, silent fallback to `Remote_host` when explicit `Remote_ip` fails, and non-standard reverse-proxy port & IPv6 origin/health-check/Host handling
-- Fixed Linux release `Illegal instruction` crashes on older x86-64 CPUs, in-app upgrade rollback failures, and Supervisor-to-Worker service-managed mode propagation
-- Fixed unexpected sign-outs on transient Redis read errors, cross-backend typed cache reads, orphan CC rules after host deletion, tenant-scoped migration table lookups, false-positive closed-DB/WAL rename errors during SQLite log sharding, missing `log_export_task.user_code` upgrade migration, and startup self-healing for missing `ip_tags` unique indexes
-- Fixed duplicate notification subscriptions (with startup deduplication and unique index), missing domain in aggregated emails, missing DingTalk Markdown headings, byte-based ServerChan title truncation, missing IP geolocation in attack alerts, and duplicate error logging outside debug mode
-- Fixed SSL folder binding & key-pair validation, DNS private key locking & renewal group preservation, `private_info` filtering, tunnel client IP parsing, lowercase API GET parameters, health status reset on config change, website Excel integer import, and application directory resolution & execute permissions
+- Fixed UI freeze when the SSL certificate folder is empty (Thanks to @yuleigit)
+- Fixed management console client IP resolution policy (Thanks to @edwardho1994)
+- Fixed missing cascade deletion of CC rules when deleting a website (Thanks to @wishday)
+- Fixed cache retrieval for IP failure banning across cache backends (Thanks to @wxf26054 @BNDong)
+- Fixed missing log entries for requests blocked during a CC ban window (Thanks to @zhuquehxb)
+- Fixed client IP parsing bug in tunnel mode (Thanks to 李先生)
+- Fixed Open Platform API calls for host management (Thanks to @Double-Click-ERP)
+- Fixed health check status not resetting immediately when health check is disabled (Thanks to @1091198228)
+- Fixed Chinese title and content truncation for ServerChan notifications (Thanks to 君之秋)
+- Fixed errors when importing website configurations (Thanks to 未命名账号)
+- Removed website association from Firewall IP Block since system firewall rules apply globally (Thanks to community feedback)
+- Fixed matched rule not displaying in CAPTCHA verification mode (Thanks to @rocolex)
+- Unified application directory resolution and surfaced startup failure reasons
+- Fixed runtime logging issues
+- Fixed missing `ip_tags` index preventing data insertion
+- Fixed SQL query tool unable to query the `migrations` table
+- Fixed notification channels succeeding on test sends while failing to trigger on real attacks (Thanks to @chankey-7)
+- Fixed response payload length limit not taking effect properly on MySQL (Thanks to @feihongxiansen)
+- Fixed custom origin Host application and added `${hostname}` template variable (Thanks to @Magician-Sun)
+- Fixed file rollback failure after abnormal in-app updates (Thanks to 胡子哥)
+- Fixed light/dark theme display issues for rule ban examples (Thanks to @wxf26054)
+- Fixed `Illegal instruction` crashes on older x86-64 CPUs during Linux startup (Thanks to @wxf26054 @bg5tue 胡子哥 @Magician-Sun)
+- Fixed HTTP-to-HTTPS redirect not taking effect for multiple bound domains (Thanks to @zuishuai-ziyi)
+- Fixed 503 errors when uploading files larger than 13MB (Thanks to @iq001)
+- Fixed false-positive SQL injection detections on legitimate image uploads (Thanks to @feihongxiansen)
+- Fixed timeouts in CC rule threshold recommendations based on historical traffic (Thanks to @Magician-Sun)
+- Fixed threat-intel IP blocks not matching any list in IP Policy Match Lookup (Thanks to @wxf26054)
+- Fixed duplicate sending of attack-type alerts (Thanks to @feihongxiansen)
+- Fixed inability to disable the `X-XSS-Protection` response header (Thanks to @zhilangtaosha)
+- Fixed false-positive blocks when passwords contain special characters (Thanks to @BressaGit)
 
 Optimized
-- Raised default log batch insert size from 100 to 500 with no idle sleep under backlog, reduced startup `ip_tags` cleanup I/O with batched stats writes, and switched CC threshold recommendations to time-budgeted streaming over recent shards
-- Added source feed names to threat-intel logs and IP tags, expanded IP Policy Match Lookup to firewall-only feeds, disabled snapshots, and historical tags, and added actionable Redis startup error hints and console clock-skew warnings (>5 min)
-- Hardened Ubuntu build mirror fallback and artifact checksum retries, and automated release acknowledgements for issue reporters and PR contributors
+- Rebuilt log storage architecture with tiered tables and monthly partitioning
+- Strengthened CC protection with multi-rule support and Emergency Mode (Thanks to @llooow)
+- Added customizable per-port protocol selection for websites (Thanks to @wangpenga999)
+- Added step-by-step progress display for in-app version upgrades
+- Added private/intranet address support for notification Webhooks (Thanks to @MeGaster-L)
+- Improved cross-origin (CORS) handling for Unified Access
+- Redesigned the admin website list for better aesthetics and usability (Thanks to @Lvshujun0918)
+- Redesigned the Protection Details page with an enterprise layout, verdict banner, dual-pane payloads, and defense chain (Thanks to @Lvshujun0918)
+- Improved error messages when Redis configuration is invalid (Thanks to @wxf26054)
 
 Security
-- Enforced role-based authorization on site writes and directory allowlists for static sites; restricted CA server and SSL order writes to system admins with stricter ACME challenge filename and CA URL validation
-- Extended request body inspection to cover chunked and large payloads with bounded queue memory; masked credentials and enforced consistent UTF-8 payload bounds in stored logs
-- Invalidated active sessions on admin account changes (role, login name, status, password reset, deletion); scoped Unified Access credentials per site with CORS support; fixed management client IP resolution under overlapping trusted proxy ranges
+- Strengthened CAPTCHA security and behavioral verification (Thanks to @Lvshujun0918)
+- Expanded sensitive field masking in persisted logs (Thanks to @Ebxh)
+- Hardened management account change and session invalidation policies (Thanks to 盼)
+- Hardened custom CA service validation and request body inspection size policies (Thanks to @Wu-Yulun)
+- Enforced static site directory allowlists and role-based authorization on site writes (Thanks to @kta1kri)
 
-Thanks to the following contributors (in no particular order)
+Thanks to the following contributors from GitHub, Gitee, and the community (in no particular order)
 
-@bob-vip, @BressaGit, @chankey-7, @Double-Click-ERP, @Ebxh, @feihongxiansen, @HiNandy, @hlwen, @iq001, @kta1kri, @Lvshujun0918, @Magician-Sun, @wishday, @Wu-Yulun, @wxf26054, @zhilangtaosha, @zhuquehxb, @zuishuai-ziyi
+@llooow, @wangpenga999, @yuleigit, @MeGaster-L, @edwardho1994, @Lvshujun0918, 云知, @wishday, @wxf26054, @BNDong, @zhuquehxb, 李先生, @1091198228, @Double-Click-ERP, 君之秋, @hjpc, @HiNandy, 未命名账号, @rocolex, @Ebxh, @chankey-7, @feihongxiansen, 盼, @Wu-Yulun, @Magician-Sun, 胡子哥, 快乐柠檬王, @slavaolesik, @bg5tue, @zuishuai-ziyi, @iq001, @kta1kri, DEV, @zhilangtaosha, @BressaGit, 彝族小红
 
 ## 20261203 (v1.3.25-beta.14)
 
