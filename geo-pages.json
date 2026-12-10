@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-10T10:10:25.103Z"
+      "lastmod": "2026-12-10T13:57:04.908Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-10T10:10:25.103Z"
+      "lastmod": "2026-12-10T13:57:04.908Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -483,8 +483,8 @@
     {
       "url": "https://doc.samwaf.com/en/quickstart/Update.html",
       "title": "Version Releases",
-      "description": "Version Releases: Thanks to the following contributors (in no particular order) @bob-vip, @BressaGit, @chankey-7, @Double-Click-ERP, @Ebxh, @feihongxiansen, @HiNandy, @hlwen, @iq001, @kta1kri, @Lvshujun0918, @Magician-Sun, @wishday,…",
-      "lastmod": "2026-12-10T10:09:54.000Z"
+      "description": "Version Releases: Thanks to the following contributors from GitHub, Gitee, and the community (in no particular order) @llooow, @wangpenga999, @yuleigit, @MeGaster-L, @edwardho1994, @Lvshujun0918, 云知, @wishday, @wxf26054, @BNDong,…",
+      "lastmod": "2026-12-10T13:56:36.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/quickstart/xppanel-install.html",
@@ -891,8 +891,8 @@
     {
       "url": "https://doc.samwaf.com/quickstart/Update.html",
       "title": "版本发布",
-      "description": "版本发布：@bob-vip, @BressaGit, @chankey-7, @Double-Click-ERP, @Ebxh, @feihongxiansen, @HiNandy, @hlwen, @iq001, @kta1kri, @Lvshujun0918, @Magician-Sun, @wishday,…",
-      "lastmod": "2026-12-10T10:09:54.000Z"
+      "description": "版本发布：感谢以下来自 GitHub、Gitee 及社区的贡献者（排名不分先后） @llooow, @wangpenga999, @yuleigit, @MeGaster-L, @edwardho1994, @Lvshujun0918, 云知, @wishday, @wxf26054, @BNDong,…",
+      "lastmod": "2026-12-10T13:56:36.000Z"
     },
     {
       "url": "https://doc.samwaf.com/quickstart/xppanel-install.html",
