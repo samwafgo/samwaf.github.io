@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-10T13:57:04.908Z"
+      "lastmod": "2026-12-11T10:02:40.221Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-10T13:57:04.908Z"
+      "lastmod": "2026-12-11T10:02:40.221Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -220,7 +220,7 @@
       "url": "https://doc.samwaf.com/en/guide/Host.html",
       "title": "Website Configuration",
       "description": "Website Configuration: Role requirements for write operations Write operations for sites, path routes, load balancing, site groups and site import require the Security Administrator or Super Administrator role; the Audit Administrator is…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:02:05.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/HostGuard.html",
@@ -628,7 +628,7 @@
       "url": "https://doc.samwaf.com/guide/Host.html",
       "title": "网站配置",
       "description": "网站配置：网站、路径路由、负载均衡、网站分组与网站导入的写操作需要 安全管理员 或 超级管理员 角色， 审计管理员 只能查看。角色说明见 账号管理 。 请依据下面的架构方式布局SamWaf防火墙",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:02:05.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/HostGuard.html",
