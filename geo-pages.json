@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-11T10:02:40.221Z"
+      "lastmod": "2026-12-11T10:08:33.871Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-11T10:02:40.221Z"
+      "lastmod": "2026-12-11T10:08:33.871Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -106,7 +106,7 @@
       "url": "https://doc.samwaf.com/en/guide/AccessAudit.html",
       "title": "Security Audit",
       "description": "Security Audit: SamWaf's unified security audit stream : all kinds of security events collected into one table — who did what, when, from which IP, against which site, and whether it succeeded. All security logs will eventually land here.…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/AccessConfig.html",
@@ -124,7 +124,7 @@
       "url": "https://doc.samwaf.com/en/guide/Account.html",
       "title": "Account Management",
       "description": "Account Management: Account Management is used to maintain the admin accounts that log in to the SamWaf console. From Account Management → Account List you can view all accounts and perform actions such as creating an account, editing an…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/AccountLog.html",
@@ -160,7 +160,7 @@
       "url": "https://doc.samwaf.com/en/guide/AttackLog.html",
       "title": "Risk Log (Defense Log)",
       "description": "Risk Log (Defense Log): The Risk Log (also called Defense Log / Attack Log) aggregates and summarizes accesses that triggered WAF protection rules, grouped by source IP . It helps you quickly spot attackers, view the set of rules they…",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/BatchTask.html",
@@ -172,7 +172,7 @@
       "url": "https://doc.samwaf.com/en/guide/BlockingPage.html",
       "title": "Custom Blocking Response Page",
       "description": "Custom Blocking Response Page: The custom blocking response page lets you customize what the WAF returns to a visitor when it blocks a request. You can configure a dedicated response code, response content, and response headers per…",
-      "lastmod": "2026-11-30T02:28:31.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/CacheRule.html",
@@ -196,7 +196,7 @@
       "url": "https://doc.samwaf.com/en/guide/ConfigBackup.html",
       "title": "Config Backup",
       "description": "Config Backup: Config Backup lets you export SamWaf's configuration into a single encrypted .samwafconfig archive and restore it onto another device—or across database engines (SQLite, MySQL, PostgreSQL)—with a read-only dry-run preview,…",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/DataRetention.html",
@@ -220,7 +220,7 @@
       "url": "https://doc.samwaf.com/en/guide/Host.html",
       "title": "Website Configuration",
       "description": "Website Configuration: Role requirements for write operations Write operations for sites, path routes, load balancing, site groups and site import require the Security Administrator or Super Administrator role; the Audit Administrator is…",
-      "lastmod": "2026-12-11T10:02:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/HostGuard.html",
@@ -400,7 +400,7 @@
       "url": "https://doc.samwaf.com/en/guide/SSL.html",
       "title": "SSL Certificate Management",
       "description": "SSL Certificate Management: All SSL certificate features are gathered here: the certificate folder (batch management), automatic application/renewal, bulk expiration check, and CA server configuration. Batch management of certificates.",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/SysLog.html",
@@ -430,7 +430,7 @@
       "url": "https://doc.samwaf.com/en/guide/Tunnel.html",
       "title": "Tunnel Protection",
       "description": "Tunnel Protection: Tunnel protection is currently an experimental feature designed to provide external protection for specific ports such as remote connections, database connections, and Redis connections. Tunnel Name Custom name of the…",
-      "lastmod": "2026-11-25T07:52:09.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/UpgradeNotice.html",
@@ -514,7 +514,7 @@
       "url": "https://doc.samwaf.com/guide/AccessAudit.html",
       "title": "安全审计",
       "description": "安全审计：SamWaf 的 统一安全审计流水 ：把各类安全事件汇总到同一张表——谁在什么时候、从哪个 IP、对哪个站点做了什么，成功还是失败。将来所有安全日志都会汇入这里。 当前包含以下 分类 （可在页面顶部按分类筛选）：",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/AccessConfig.html",
@@ -532,7 +532,7 @@
       "url": "https://doc.samwaf.com/guide/Account.html",
       "title": "账号管理",
       "description": "账号管理：账号管理用于维护登录 SamWaf 管理端的后台账号。在「账号管理 → 账号列表」中可以查看所有账号，并完成新建账号、编辑账号、重置密码、重置双因素认证（2FA）、删除账号等操作。每个账号可分配不同的角色，以区分管理权限。 账号角色决定该账号能在管理端执行哪些操作：",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/AccountLog.html",
@@ -568,7 +568,7 @@
       "url": "https://doc.samwaf.com/guide/AttackLog.html",
       "title": "风险日志（防护日志）",
       "description": "风险日志（防护日志）：风险日志（也称防护日志 / 攻击日志）以 来源 IP 为维度，汇总统计触发了 WAF 防护规则的访问情况，帮助你快速发现攻击者、查看其触发的规则集合，并下钻到具体的访问明细。 页面顶部按「触发规则」分组展示标签页，可在不同规则之间快速切换查看；同时支持按规则、来源 IP 进行查询过滤。",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/BatchTask.html",
@@ -580,7 +580,7 @@
       "url": "https://doc.samwaf.com/guide/BlockingPage.html",
       "title": "自定义拦截响应界面",
       "description": "自定义拦截响应界面：自定义拦截响应界面用于自定义 WAF 拦截请求时返回给访客的内容。你可以为不同网站、不同攻击类型配置专属的响应代码、响应内容和响应 Header，让拦截页面更友好或更贴合业务。 如需修改或删除，可在列表操作列点击 编辑 或 删除 。",
-      "lastmod": "2026-11-30T02:28:31.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/CacheRule.html",
@@ -604,7 +604,7 @@
       "url": "https://doc.samwaf.com/guide/ConfigBackup.html",
       "title": "配置备份",
       "description": "配置备份：「配置备份」用于在更换服务器、迁移数据库引擎（SQLite / MySQL / PostgreSQL）或快速复制防护策略时，将 SamWaf 中的业务配置一键加密导出为单个 .samwafconfig 文件，并在目标实例上经过只读预检后原子导入与零空档热重载生效。 页面顶部提供 两种迁移方式…",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/DataRetention.html",
@@ -628,7 +628,7 @@
       "url": "https://doc.samwaf.com/guide/Host.html",
       "title": "网站配置",
       "description": "网站配置：网站、路径路由、负载均衡、网站分组与网站导入的写操作需要 安全管理员 或 超级管理员 角色， 审计管理员 只能查看。角色说明见 账号管理 。 请依据下面的架构方式布局SamWaf防火墙",
-      "lastmod": "2026-12-11T10:02:05.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/HostGuard.html",
@@ -808,7 +808,7 @@
       "url": "https://doc.samwaf.com/guide/SSL.html",
       "title": "SSL 证书管理",
       "description": "SSL 证书管理：SamWaf 的 SSL 证书相关功能集中在此：证书夹（批量管理）、证书自动申请/续期、批量过期检测、CA 服务器配置。 证书夹的 新增、编辑、删除 属于系统级操作（可通过下方\"证书导出\"向服务器落盘），仅 系统管理员 角色可操作；其它管理员角色可查看列表与详情。",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/SysLog.html",
@@ -838,7 +838,7 @@
       "url": "https://doc.samwaf.com/guide/Tunnel.html",
       "title": "隧道防护",
       "description": "隧道防护：隧道防护当前为实验功能，主要是为了远程连接、数据库连接、Redis连接等特定端口提供一个外置防护。 隧道名称 隧道的自定义名称，用于标识此配置。",
-      "lastmod": "2026-11-25T06:09:58.000Z"
+      "lastmod": "2026-12-11T10:08:12.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/UpgradeNotice.html",
