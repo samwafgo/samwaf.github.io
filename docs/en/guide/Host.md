@@ -214,6 +214,38 @@ Using the domains from 2.3:
 Enabling **Pass Backend Domain** does not automatically add this custom header. Adding `X-Forwarded-Host` does not automatically make the application use it as the visitor domain; configure the application or framework accordingly.
 :::
 
+### 2.5 Upstream SNI (HTTPS Origin Handshake Hostname)
+
+When the origin uses **HTTPS** and hosts multiple virtual hosts or SSL certificates on the same IP and port (for example, Windows IIS with "Require Server Name Indication (SNI)" enabled, or Nginx with multiple certificates on one port), the origin relies on **SNI** during the TLS handshake to select the right certificate.
+
+If **Backend Domain** is set to an IP address (such as `https://127.0.0.1`), RFC 6066 does not allow sending an IP literal as SNI. By default, no SNI is sent during the handshake, which can cause the origin to pick the wrong certificate or reject the handshake. Use **Upstream SNI** when needed.
+
+<!-- Image: Upstream SNI section under "Other Settings" on the website edit page -->
+
+#### Where to Configure
+
+- Edit the website, switch to the **Other Settings** tab, and configure **Upstream SNI** (placed next to **Skip HTTPS Certificate Verification**).
+- When **Backend Domain** under **Basic Content → Backend (Upstream)** starts with `https://`, quick links showing the current status of **Upstream SNI** and **Skip Cert Verify** appear on the right side of the section header; clicking either jumps directly to that setting.
+
+#### Modes
+
+| Mode | Upstream SNI sent | Recommended use case |
+| --- | --- | --- |
+| Auto (Default) | Sends the hostname when **Backend Domain** is a domain; sends no SNI when it is an IP | Backward-compatible default; leave unchanged if single-certificate origins already work |
+| Passthrough Visitor Host | Dynamically forwards the domain requested by the visitor (prefers client TLS SNI; falls back to request `Host` for HTTP-to-HTTPS upstreams; omits SNI for IP access) | Recommended for **Windows IIS**, wildcard sites (`*.xxxx.com`), and multi-domain origins |
+| Use Site Domain | Always sends the website's primary domain | Single-domain sites pointing to a backend IP (automatically disabled when the site domain is `*`, a wildcard, or an IP) |
+| Custom Domain | Sends a fixed hostname you specify (hostname only — no `https://`, port, wildcard, or IP) | Origins bound to a dedicated internal certificate domain (e.g., `origin.xxxx.com`) |
+
+::: tip Difference from "Pass Backend Domain"
+- **Upstream SNI** applies during the **TLS handshake** to select the origin's SSL certificate and takes effect only on HTTPS upstreams (including HTTPS path routes and load-balanced backends).
+- **Pass Backend Domain** (see 2.3) changes only the **HTTP `Host` header** at the application layer.
+- They are independent and do not replace each other. For example, when proxying `https://127.0.0.1` to multi-site IIS, set **Upstream SNI** to **Passthrough Visitor Host** while keeping **Pass Backend Domain** **Off** so the HTTP `Host` header also preserves the visitor's domain.
+:::
+
+::: warning Certificate Verification
+When **Skip HTTPS Certificate Verification** is **Off** (strict verification), the certificate returned by the origin must cover the actual Upstream SNI hostname in its SAN/CN, otherwise the TLS handshake fails. For self-signed test origins, enable **Skip HTTPS Certificate Verification** as needed.
+:::
+
 ## 3 Load Balancing:
 Load balancing supports: Weighted Round Robin (WRR), IP Hash.
  
@@ -965,6 +997,7 @@ Findings are recorded in [Security Audit](./AccessAudit.md) as "Static directory
 
 | Applicable version | Changes |
 | --- | --- |
+| Unreleased | Added **Upstream SNI** configuration (Auto, Passthrough Visitor Host, Use Site Domain, and Custom Domain modes across standard proxying, load balancing, HTTPS path routes, and website diagnostics), plus quick-jump links for Upstream SNI and Skip Cert Verify on the HTTPS backend section header. |
 | v1.3.26 (beta) | Added "Static Site and Static File Directories": static sites and path rules (static files) must use a directory under the built-in `data/static_site` or one declared in `security.static_site_allowed_dirs` in `conf/config.yml`; saved directories that are not changed keep working. SamWaf's own configuration, data and key files are not served through static sites; startup reviews existing static directories and lists and records findings in Security Audit. |
 | v1.3.26 (beta) | Write operations for sites, path routes, load balancing, site groups and site import require the Security Administrator or Super Administrator role; the Audit Administrator is read-only. See the role permissions in [Account Management](./Account.md). |
 | v1.3.25-beta.8 | Documented the origin Host option's default, wildcard-domain examples, and custom request header configuration for `X-Forwarded-Host: ${host}`. |
