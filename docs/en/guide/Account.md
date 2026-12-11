@@ -95,4 +95,4 @@ The account role determines what the account can do in the console:
 
 | Applicable version | Changes |
 | --- | --- |
-| v1.3.26 (beta) | Added Role Permissions: write operations for sites, path routes, load balancing, site groups, batch tasks and site import require the Security Administrator or Super Administrator; the Audit Administrator is read-only; denials are recorded in Security Audit as "Role denied". |
+| v1.3.25 | Added Role Permissions: write operations for sites, path routes, load balancing, site groups, batch tasks and site import require the Security Administrator or Super Administrator; the Audit Administrator is read-only; denials are recorded in Security Audit as "Role denied". |

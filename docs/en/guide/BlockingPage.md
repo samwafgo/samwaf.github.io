@@ -215,5 +215,5 @@ If you want to use JSON for API interfaces, set the `Content-Type` to: `text/jso
 
 | Date | Applies to | Description |
 | --- | --- | --- |
-| 2026-11-29 | Unreleased (planned v1.3.26) | Added **WAF Blocks Only** (`waf_only`) to Content Priority: new general `403` templates default to `waf_only`, new non-`403` templates default to `backend`, attack-specific templates never override origin responses, and legacy `403` rows that override origin responses are highlighted in the list. |
+| 2026-11-29 | v1.3.25 | Added **WAF Blocks Only** (`waf_only`) to Content Priority: new general `403` templates default to `waf_only`, new non-`403` templates default to `backend`, attack-specific templates never override origin responses, and legacy `403` rows that override origin responses are highlighted in the list. |
 | 2026-10-13 | v1.3.25-beta.8 | Added the `[[.SAMWAF_IP]]` (visitor IP) variable; the built-in default block page now also shows the visitor IP. Documented the existing `[[.SAMWAF_BLOCK_INFO]]` (block reason) variable. |

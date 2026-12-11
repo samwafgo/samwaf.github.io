@@ -195,6 +195,6 @@ Manage CA server information used when requesting certificates (ACME). During au
 
 | Updated on | Applicable version | Changes |
 | --- | --- | --- |
-| 2026-11-27 | `> v1.3.25-beta.12` (unreleased) | Added ACME directory timeout and retry configuration. |
+| 2026-11-27 | v1.3.25 | Added ACME directory timeout and retry configuration. |
 
 `vX.Y.Z` means the feature is available from that version; `> vX.Y.Z` means the feature is implemented but not yet released.

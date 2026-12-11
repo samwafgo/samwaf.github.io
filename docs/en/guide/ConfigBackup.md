@@ -130,6 +130,6 @@ The following categories are strictly excluded from `.samwafconfig` and are neve
 
 | Date | Applies to | Changes |
 | ---- | ---- | ---- |
-| 2026-12-01 | >v1.3.25-beta.13 (unreleased) | Added the Config Backup page with top-level two-way migration switcher (encrypted `.samwafconfig` config migration vs. 100% stop-and-copy directory guide), 7 module groups with 4 presets, 5 excluded categories disclosure, dry-run preview, Replace/Merge modes, automatic local encrypted pre-import snapshots with one-click rollback, single-transaction commit, and zero-gap hot reload. |
+| 2026-12-01 | v1.3.25 | Added the Config Backup page with top-level two-way migration switcher (encrypted `.samwafconfig` config migration vs. 100% stop-and-copy directory guide), 7 module groups with 4 presets, 5 excluded categories disclosure, dry-run preview, Replace/Merge modes, automatic local encrypted pre-import snapshots with one-click rollback, single-transaction commit, and zero-gap hot reload. |
 
 > About "Applies to": `vX.Y.Z` means the feature is available from that release; `> vX.Y.Z` means it is already in the code but not released yet and ships with the next version.

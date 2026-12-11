@@ -85,5 +85,5 @@ Watch only genuinely suspicious IPs and only for a short while - it is not meant
 
 | Date | Applies to | Description |
 | --- | --- | --- |
-| 2026-11-30 | Unreleased | Added server-side column sorting on the Risk Log table by Blocked Count, First Access Time, and Latest Access Time (defaulting to Latest Access Time descending) to quickly locate top attacking IPs. |
+| 2026-11-30 | v1.3.25 | Added server-side column sorting on the Risk Log table by Blocked Count, First Access Time, and Latest Access Time (defaulting to Latest Access Time descending) to quickly locate top attacking IPs. |
 | 2026-10-13 | v1.3.25-beta.8 | Every block during a CC ban window now leaves a "CC ban" narrow row, queryable directly by visit identifier (date and partition ignored); no duplicate request payload is stored and notifications remain throttled. |
