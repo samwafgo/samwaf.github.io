@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-11T10:08:33.871Z"
+      "lastmod": "2026-12-14T10:38:18.357Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-11T10:08:33.871Z"
+      "lastmod": "2026-12-14T10:38:18.357Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -262,7 +262,7 @@
       "url": "https://doc.samwaf.com/en/guide/IPLocation.html",
       "title": "IP Database Management",
       "description": "IP Database Management: IP Database Management configures and manages SamWaf's IP geolocation capability. Based on the offline IP databases you upload, SamWaf resolves the source IP of incoming visits into location information such as…",
-      "lastmod": "2026-07-14T01:29:47.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/IPLookup.html",
@@ -352,7 +352,7 @@
       "url": "https://doc.samwaf.com/en/guide/Rule.html",
       "title": "Protection Rules",
       "description": "Protection Rules: Select the desired feature value, turn on the \"Quick Add Rule\" switch, and click on a blank space. Currently, the following data can be identified:",
-      "lastmod": "2026-12-03T05:57:27.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/RunDiagnostic.html",
@@ -454,7 +454,7 @@
       "url": "https://doc.samwaf.com/en/guide/VisitLog.html",
       "title": "Visit Log",
       "description": "Visit Log: The Visit Log page records every raw access request that passes through the WAF. Whether allowed, blocked or forbidden, each request is logged individually, so you can search single accesses by many conditions — time, website,…",
-      "lastmod": "2026-11-19T03:17:52.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/VpConfig.html",
@@ -670,7 +670,7 @@
       "url": "https://doc.samwaf.com/guide/IPLocation.html",
       "title": "IP数据库管理",
       "description": "IP数据库管理：IP数据库管理用于配置和管理 SamWaf 的 IP 归属地查询能力。SamWaf 会根据上传的离线 IP 数据库，对访问来源 IP 解析出国家、省份、城市、运营商等归属地信息。本页面支持分别为 IPv4 与 IPv6 配置数据来源，上传数据库文件，以及在线测试某个 IP 的查询结果。 SamWaf…",
-      "lastmod": "2026-07-14T01:29:47.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/IPLookup.html",
@@ -760,7 +760,7 @@
       "url": "https://doc.samwaf.com/guide/Rule.html",
       "title": "防护规则",
       "description": "防护规则：选中需要处理的特征值，打开开关 ”快捷加入规则“，选择后点击空白处即可。 当前操作便捷性还不是太方便使用, 推荐使用脚本方式",
-      "lastmod": "2026-12-03T05:57:27.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/RunDiagnostic.html",
@@ -862,7 +862,7 @@
       "url": "https://doc.samwaf.com/guide/VisitLog.html",
       "title": "访问日志",
       "description": "访问日志：访问日志页面记录每一次经过 WAF 的 原始访问请求 ，无论放行、阻止还是禁止都会逐条记录，便于按时间、网站、来源 IP、规则、状态码等多种条件检索单条访问，并下钻到完整的访问详情。 提示：访问日志按「逐条请求」展示；如需以 来源 IP 为维度 聚合查看触发规则的攻击情况，请使用「风险日志」。",
-      "lastmod": "2026-11-19T03:17:52.000Z"
+      "lastmod": "2026-12-14T10:37:59.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/VpConfig.html",
