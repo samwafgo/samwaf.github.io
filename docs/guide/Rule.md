@@ -148,11 +148,15 @@ CITY
 ```
 rule R80798f795d7947419ba6f593708b40d9 "禁止来自中国以外的访客访问" salience 10 {
     when
-        MF.COUNTRY != "中国"
+        MF.COUNTRY != "中国" && RF.IsPrivateIP(MF.SRC_IP) == false
     then
         RF.Deny();
 }
 ```
+
+::: warning
+按国家/地区做排除判断（如 `MF.COUNTRY != "中国"`）时，局域网/回环/容器内网 IP 会被统一解析为 `内网`，也会满足 `!= "中国"` 从而被拦截。若希望放行内网访问，建议在手工代码中加上 `&& RF.IsPrivateIP(MF.SRC_IP) == false`（或在界面编排中追加一条 `国家 != 内网` 条件）；规则编辑页在检测到未排除内网的 `COUNTRY !=` 拦截规则时，也会显示提醒并提供「一键排除内网 IP」按钮。注意：若网站前方部署了 Nginx / CDN / Docker 桥接，请先确认站点的 **真实 IP 来源** 配置正确，避免把真实公网访客识别成内网 IP。
+:::
 
 ::: tip
 `then` 块里通过动作函数表达命中后的处理（`RF.Deny()` 拦截 / `RF.Allow()` 放行 / `RF.Log()` 仅记录 / `RF.Ban(分钟)` 封禁，详见第 7 节）。老规则里的 `Retract("Rxxx")` 写法仍然兼容，等同于拦截。
@@ -163,6 +167,7 @@ rule R80798f795d7947419ba6f593708b40d9 "禁止来自中国以外的访客访问"
 - `MF.GetHeaderValue("Accept").Contains("text/plain") == true` 判断请求头
 - `MF.GetIPFailureCount(5) > 10` 5 分钟内失败超过 10 次
 - `RF.IPMatch(MF.SRC_IP, "10.10.*.*") == true` IP 统一匹配（单 IP / CIDR / 通配符 / 区间，推荐优先用它）
+- `RF.IsPrivateIP(MF.SRC_IP) == false` 判断是否为内网/回环/链路本地/CGNAT 等非公网 IP（写按地区拦截规则时建议配合 `== false` 排除内网）
 - `RF.IPInGroup(MF.SRC_IP, "办公室出口") == true` 判断来源 IP 是否在指定 [IP组](./IPGroup.md) 内
 - `RF.IPInRange(MF.SRC_IP, "172.16.0.0", "172.20.255.254") == true` IP 区间判断
 - `RF.IPInRanges(MF.SRC_IP, "10.0.0.0/8", ...) == true` 多网段判断
@@ -306,10 +311,10 @@ rule Rlogin_pass_allow "登录密码字段跳过SQLi" salience 10 {
 示例：全局规则屏蔽所有国外 IP（优先级 10），但希望某个文件共享站点对一批可信 IP 放行——站点放行规则的优先级要填成大于 10 的值（例如 100）：
 
 ```
-// 全局网站下的规则：屏蔽国外访问，优先级 10
+// 全局网站下的规则：屏蔽国外访问（排除内网），优先级 10
 rule Rglobal_block_oversea "屏蔽国外访问" salience 10 {
     when
-        MF.COUNTRY != "中国"
+        MF.COUNTRY != "中国" && RF.IsPrivateIP(MF.SRC_IP) == false
     then
         RF.Deny();
 }

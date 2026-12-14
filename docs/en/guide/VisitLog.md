@@ -46,10 +46,19 @@ Fill in the conditions in the top form as needed, click **Search** to run the qu
 - Some table columns (Identity, Visit Identifier, Header) support inline keyword filtering — type in the column header and press Enter to confirm.
 - Click a column header to sort columns such as "Time Spent", "AI Score" and "Time".
 
-### 3. View Access Details
+### 3. View Access Details & One-Click Field Whitelisting
 
 - Click **Details** on a row to open the full access detail page for that record (request/response, time cost, region, etc.).
 - Click **Search Source IP** to immediately re-query using that row's source IP as the condition.
+- When a request triggers built-in **SQLI / XSS / RCE / Directory Traversal (DIR)** detection (block, log-only, or observe mode), the detail header displays a **Detection Attribution** bar showing the matched module, location (query / form / json / header / path / raw body), field name, engine fingerprint, and a truncated masked snippet (sensitive fields such as passwords or tokens are masked as `[MASKED]`).
+- When the match targets a specific parameter/field value with no protocol ambiguity, a **Whitelist Field (Path + Field)** button is shown on the right:
+  1. The dialog strips the query string automatically (for example `/admin/goods/update?id=1` becomes `/admin/goods/update`). **Exact path** is selected by default (matching any `?` query parameters without accidentally matching sibling prefix paths), and **Path prefix** is also available; bare `/` site-wide whitelisting is disallowed.
+  2. You can expand **Preview generated GRL rule** before saving. If an enabled `AllowField` rule already exists for the same site, path condition, and module, submitting automatically merges the new field into the existing rule instead of creating duplicates.
+  3. If `rule_chain_mode=0` (the default order where custom rules run after built-in detectors), the dialog displays a warning and a checkbox to **Also switch to Rule-First mode (`rule_chain_mode = 1`)** so the exemption takes effect immediately without a restart.
+  4. The rule only bypasses the selected module for that specific field on the target path — other parameters on the same request stay fully protected. Every submission is recorded in Security Audit under **Quick field whitelist**.
+  5. Requests with protocol ambiguity (multiple `Content-Type` headers, malformed percent-encoding) or non-field matches (raw body, parameter keys, headers) show the attribution summary only and do not offer field-level whitelisting.
+
+<!-- Image: Visit detail page detection attribution bar and quick field whitelist dialog -->
 
 ### 4. Add a Source IP to the Block List
 
@@ -189,11 +198,13 @@ and refreshes itself when it finishes. It applies immediately on save, with no r
 - **A partition shows "file missing" in the archive dropdown, or a query says some partitions were skipped.** The partition's record still exists but its archive file (an archive table on MySQL / PostgreSQL) is gone - usually because the file was deleted by hand. If the message says the file exists but contains no data, the file was replaced or emptied. All other partitions are queried as usual. Once you are sure you don't need it, delete the record under Partitions. History archive files are only ever read; queries never modify them.
 - **How do I cut log volume?** Under attack, when detail writes become the bottleneck, set "Fold repeated security events" to 5 (counts are unaffected). For everyday volume, set the access log mode to "Sampled" first, or list your office exit and probe machines in the global exclude-IP list. Use "Security events only" only when you really need the savings, accepting the loss of CC threshold recommendations and the rest.
 - **A visitor shows me the identifier from the block page - how do I look it up?** Paste it into the **Visit Identifier** field; no date or partition selection is needed. Every block during a CC ban window leaves a narrow row with the rule "CC ban", so each identifier on the page maps to a queryable record. These rows keep metadata only and do not store a duplicate copy of the request payload.
+- **Why does a request still return 403 after clicking "Whitelist Field (Path + Field)"?** First check whether `rule_chain_mode` is set to `1` (Rule-First mode; under the default `0`, custom rules run after built-in SQLI/XSS/RCE/DIR checks — the dialog warns and offers a one-click checkbox when it is `0`). If it is already `1`, verify the target path matches the request and check the new block log's attribution bar to see if another parameter triggered detection.
 
 ## Update History
 
 | Date | Applies to | Description |
 | --- | --- | --- |
+| 2026-12-14 | Unreleased (after v1.3.25) | Added a Detection Attribution summary bar (SQLI/XSS/RCE/DIR location, field, fingerprint, and masked snippet) and one-click Path + Field whitelisting (`RF.AllowField` create/merge with optional `rule_chain_mode=1` switch and Security Audit logging) to the Visit Detail page. |
 | 2026-11-18 | Backend v1.3.25-beta.12 / Vue2 and Vue3 frontend v1.3.336 | Added folding for repeated security events to cap detail records per minute. Folding is off by default. Statistics and blocking are unaffected. |
 | 2026-10-29 | v1.3.25-beta.9 | Background exports across three log database engines, JSONL/CSV/encrypted SQLite, short-lived tickets and manifest checks; only the two metadata tables are exported. |
 | 2026-10-20 | v1.3.25-beta.9 | Add a literal Access URL substring filter that combines with other conditions for access logs, security events and archives. Supported in both Vue2 and Vue3. |

@@ -146,11 +146,15 @@ Basic script example:
 ```
 rule R80798f795d7947419ba6f593708b40d9 "Block visitors outside China" salience 10 {
     when
-        MF.COUNTRY != "中国"
+        MF.COUNTRY != "中国" && RF.IsPrivateIP(MF.SRC_IP) == false
     then
         RF.Deny();
 }
 ```
+
+::: warning
+When excluding by country (such as `MF.COUNTRY != "中国"`), private/LAN/loopback/container IPs are normalized to `内网`, which also satisfies `!= "中国"` and will be blocked. To exempt intranet traffic, pair it with `&& RF.IsPrivateIP(MF.SRC_IP) == false` in Manual Code mode (or add `Country != 内网` in Interface mode). The rule editor also displays a warning banner with a one-click **Exclude Private IPs** button when it detects a `COUNTRY !=` blocking rule without an intranet exclusion. Note: if a reverse proxy, CDN, or Docker bridge sits in front of SamWaf, make sure **Real IP Source** is configured properly so public visitors are not seen as private IPs.
+:::
 
 ::: tip
 The `then` block expresses the action on match via action functions (`RF.Deny()` block / `RF.Allow()` allow / `RF.Log()` log-only; see Section 7). The legacy `Retract("Rxxx")` syntax still works and is equivalent to block.
@@ -161,6 +165,7 @@ Common function examples (excerpted from the built-in examples):
 - `MF.GetHeaderValue("Accept").Contains("text/plain") == true` — inspect a request header
 - `MF.GetIPFailureCount(5) > 10` — more than 10 failures within 5 minutes
 - `RF.IPMatch(MF.SRC_IP, "10.10.*.*") == true` — unified IP match (single IP / CIDR / wildcard / range; prefer this one)
+- `RF.IsPrivateIP(MF.SRC_IP) == false` — whether the IP is private/loopback/link-local/CGNAT (recommended with `== false` on geo-blocking rules to avoid blocking intranet traffic)
 - `RF.IPInGroup(MF.SRC_IP, "office-egress") == true` — whether the source IP is in the given [IP Group](./IPGroup.md)
 - `RF.IPInRange(MF.SRC_IP, "172.16.0.0", "172.20.255.254") == true` — IP range check
 - `RF.IPInRanges(MF.SRC_IP, "10.0.0.0/8", ...) == true` — multiple ranges
@@ -304,10 +309,10 @@ Therefore, **to make a site whitelist override a global blocking rule, the site 
 Example: a global rule blocks all overseas IPs (salience 10), but a file-sharing site must stay reachable for a set of trusted IPs — the site's allow rule needs a salience greater than 10 (for example 100):
 
 ```
-// Rule under the Global Site: block overseas access, salience 10
+// Rule under the Global Site: block overseas access (excluding private IPs), salience 10
 rule Rglobal_block_oversea "Block overseas access" salience 10 {
     when
-        MF.COUNTRY != "中国"
+        MF.COUNTRY != "中国" && RF.IsPrivateIP(MF.SRC_IP) == false
     then
         RF.Deny();
 }
