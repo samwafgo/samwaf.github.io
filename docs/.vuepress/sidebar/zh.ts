@@ -9,6 +9,7 @@ export const zhSidebar = sidebar({
             children: [
                 "/guide/Host.md",
                 "/guide/Rule.md",
+                "/guide/SpecialRule.md",
                 "/guide/IPWhite.md",
                 "/guide/IPBlack.md",
                 "/guide/IPGroup.md",

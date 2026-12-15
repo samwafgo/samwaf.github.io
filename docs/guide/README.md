@@ -8,6 +8,7 @@
 ## 网站防护
 - [网站配置](./Host.md)
 - [防护规则](./Rule.md)
+- [内置专项防护](./SpecialRule.md)
 - [IP白名单](./IPWhite.md)
 - [IP黑名单](./IPBlack.md)
 - [IP组](./IPGroup.md)

@@ -9,6 +9,7 @@ export const enSidebar = sidebar({
             children: [
                 "/en/guide/Host.md",
                 "/en/guide/Rule.md",
+                "/en/guide/SpecialRule.md",
                 "/en/guide/IPWhite.md",
                 "/en/guide/IPBlack.md",
                 "/en/guide/IPGroup.md",

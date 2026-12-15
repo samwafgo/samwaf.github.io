@@ -8,6 +8,7 @@ Every feature page in the admin console carries a blue info bar that explains in
 ## Website Protection
 - [Host Configuration](./Host.md)
 - [Protection Rules](./Rule.md)
+- [Built-in Special Rules](./SpecialRule.md)
 - [IP Whitelist](./IPWhite.md)
 - [IP Blacklist](./IPBlack.md)
 - [IP Group](./IPGroup.md)
