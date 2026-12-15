@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-14T10:38:18.357Z"
+      "lastmod": "2026-12-15T08:46:49.066Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-14T10:38:18.357Z"
+      "lastmod": "2026-12-15T08:46:49.066Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -94,7 +94,7 @@
       "url": "https://doc.samwaf.com/en/guide/",
       "title": "Main Features",
       "description": "Main Features: Every page has an info bar at the top Every feature page in the admin console carries a blue info bar that explains in one sentence what the page is for. Pages with more to say show a Details link on the right: short…",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-15T08:46:23.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/AccessAccount.html",
@@ -385,6 +385,12 @@
       "lastmod": "2026-10-09T02:14:04.000Z"
     },
     {
+      "url": "https://doc.samwaf.com/en/guide/SpecialRule.html",
+      "title": "Built-in Special Rules",
+      "description": "Built-in Special Rules: Built-in Special Rules provide out-of-the-box, fine-grained protection against high-risk component vulnerabilities and response information leakage (covering Fastjson/Jackson deserialization, JNDI/Log4Shell…",
+      "lastmod": "2026-12-15T08:46:23.000Z"
+    },
+    {
       "url": "https://doc.samwaf.com/en/guide/Spider.html",
       "title": "Spider (Crawler Identification Analysis)",
       "description": "Spider (Crawler Identification Analysis): The Spider Analysis page counts the access share of various crawlers (spiders) / visitors within a selected time range, helping you identify the composition of search-engine crawlers, bots and…",
@@ -502,7 +508,7 @@
       "url": "https://doc.samwaf.com/guide/",
       "title": "主要功能",
       "description": "主要功能：管理端每个功能页顶部都有一条蓝色说明条，一句话讲清这个页面是做什么的。说明较多的页面右侧会有 详细说明 ：内容不多时原地展开，内容较多时从右侧滑出面板。面板里还有 查看完整文档 链接，直达本手册对应章节（界面切成英文时会自动打开英文文档）。",
-      "lastmod": "2026-12-01T09:44:05.000Z"
+      "lastmod": "2026-12-15T08:46:23.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/AccessAccount.html",
@@ -791,6 +797,12 @@
       "title": "来源与路径分析",
       "description": "来源与路径分析：来源与路径分析把访问日志按 天 汇总后，从两个互补的视角呈现流量构成： 同一张按天汇总表，换一个聚合维度就是另一个视角，所以两张表的口径天然一致。",
       "lastmod": "2026-10-09T02:14:04.000Z"
+    },
+    {
+      "url": "https://doc.samwaf.com/guide/SpecialRule.html",
+      "title": "内置专项防护",
+      "description": "内置专项防护：内置专项防护针对高危组件漏洞与响应信息泄露提供开箱即用的精细化规则库（覆盖 Fastjson/Jackson 反序列化、JNDI/Log4Shell 注入、Spring/OGNL/SpEL 表达式注入、PHP Session Upload Progress 注入、IIS/ASP.NET…",
+      "lastmod": "2026-12-15T08:46:23.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/Spider.html",
