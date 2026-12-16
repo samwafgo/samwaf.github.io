@@ -795,7 +795,7 @@ Forwards matched requests to the specified backend.
 
 | Field | Description |
 | --- | --- |
-| Backend Protocol | Protocol used to connect the backend: **Auto (follow client)** / HTTP / HTTPS. Auto means an HTTPS client is proxied over HTTPS and an HTTP client over HTTP; if the backend only supports one protocol, choose it explicitly. |
+| Backend Protocol | Protocol used to connect the backend: **Auto (follow client)** / HTTP / HTTPS / **gRPC (cleartext h2c)** / **gRPCS (TLS HTTP/2)**. Auto follows the client's protocol; for gRPC upstreams, choose `gRPC (cleartext h2c)` or `gRPCS (TLS HTTP/2)` to enable path-level streaming passthrough (see [18 gRPC Streaming Passthrough](#_18-grpc-streaming-passthrough)). |
 | Backend Host | Backend domain, e.g. `backend.example.com`. |
 | Backend Port | Backend port. |
 | Backend IP (optional) | Empty = resolve the backend hostname; when set, connects to this IP directly, bypassing DNS resolution. |
@@ -993,10 +993,63 @@ At startup, SamWaf reviews enabled static sites and static path routes:
 
 Findings are recorded in [Security Audit](./AccessAudit.md) as "Static directory review" events, with the account shown as a system task. The review **only records findings — it does not change configuration or affect service**, and the same object, directory and finding are not recorded again. After adjusting the configuration as suggested, check the results in Security Audit.
 
+## 18 gRPC Streaming Passthrough
+
+### 18.1 Overview
+
+Designed for applications that rely on **HTTP/2 bidirectional streaming**, such as NetBird, Headscale, and gRPC microservices. When enabled, SamWaf bypasses request-body pre-reading and response buffering for matching gRPC streams, forwards upstream over HTTP/2 (cleartext `h2c` or TLS HTTP/2) with immediate flushing, and lifts the short response-header timeout so long-lived streams are not cut off while waiting for server pushes.
+
+<!-- Image: "gRPC Streaming" settings under SSL & Outbound Protocol in the site editor -->
+
+::: tip Prerequisites
+- Client ingress must be an **HTTPS site** with **Outbound HTTP/2** set to **Enabled (default)** (Phase 1 supports HTTPS/HTTP2 ingress to cleartext `h2c` or TLS HTTP/2 upstreams; cleartext HTTP client ingress for h2c is not included).
+- If Outbound HTTP/2 is disabled on the site, enabling gRPC displays a conflict warning with a one-click **Enable HTTP/2** button.
+:::
+
+### 18.2 Configuration Steps
+
+**Option 1: Pure gRPC Site (Site-wide Toggle)**
+
+1. Edit the HTTPS website, locate **gRPC Streaming** under **Basic Info → SSL & Outbound Protocol**, and switch it to **Enabled**.
+2. Choose **Upstream Protocol** according to your origin:
+   - Cleartext internal HTTP/2 origin (e.g. `http://127.0.0.1:50051`): select **Auto** or **Cleartext HTTP/2 (h2c)**.
+   - TLS HTTP/2 origin (`https://`): select **Auto** or **TLS HTTP/2 (grpcs)** (enable "Skip Backend Cert Verification" if using self-signed certs).
+3. Save to hot-reload immediately.
+
+**Option 2: Hybrid Site (Web/API + gRPC on the Same Domain, Recommended)**
+
+For example, `netbird.xxxx.com:9443` serving both a web dashboard/REST API and gRPC bidirectional streams:
+
+1. Point the site's default backend to the web dashboard (standard HTTP) and **leave the site-wide gRPC toggle off**.
+2. Open the **Path Routing** tab and add backend proxy rules for gRPC prefixes (such as `/signalexchange.SignalExchange/` and `/management.ManagementService/`), selecting **gRPC (cleartext h2c)** or **gRPCS (TLS HTTP/2)** as the **Backend Protocol**.
+3. Keep normal API paths (such as `/api/`) on **HTTP/HTTPS** so they remain under full WAF inspection, strictly isolated from gRPC streams.
+
+### 18.3 Field Reference
+
+| Field | Location | Description |
+| --- | --- | --- |
+| gRPC Streaming | Site Editor → Basic Info | **Disabled (default)** / **Enabled**. Stored in `transport_json`; older configs and OpenAPI callers omitting these fields stay disabled. |
+| Upstream Protocol | Site Editor → Basic Info (shown when enabled) | **Auto (follow upstream scheme)** / **Cleartext HTTP/2 (h2c)** / **TLS HTTP/2 (grpcs)**, matching Nginx `grpc://` and `grpcs://`. |
+| Backend Protocol (Path Rule) | Site Editor → Path Routing | Adds **gRPC (cleartext h2c)** and **gRPCS (TLS HTTP/2)** options for path-scoped gRPC streaming passthrough. |
+
+### 18.4 WAF Protection Scope & Health Checks
+
+Streaming passthrough activates **only** when all three conditions hold: gRPC is enabled on the site or matched path rule, the request uses **HTTP/2**, and `Content-Type` is `application/grpc` (or `application/grpc+*`). HTTP/1.1 requests that forge `Content-Type: application/grpc` fall back to standard full WAF body inspection.
+
+| Category | Features |
+| --- | --- |
+| **Active (Protected)** | IP allow/deny lists, geo-blocking, CC rate limiting, path routing, URL & header inspection, and access logging (request body recorded as `[gRPC 流式透传，未读取请求体]`). |
+| **Not Applied (Skipped)** | Request/response body inspection (body SQLi / XSS / OWASP CRS / sensitive words / upload checks), response buffering, response compression, tamper protection, and response caching; short response-header timeout is also waived. |
+
+::: tip Automatic Health Check Compatibility
+When health checks (including pre-save manual tests) run on a site with **gRPC Streaming** enabled, SamWaf automatically switches to a **TCP connect probe** (`h2c` mode) or a **TLS + ALPN `h2` handshake probe** (`tls_h2` mode), preventing pure HTTP/2 gRPC origins from being falsely marked offline for rejecting HTTP/1.1 `GET /`.
+:::
+
 ## Update History
 
 | Applicable version | Changes |
 | --- | --- |
+| >v1.3.25 (unreleased) | Added **gRPC Streaming Passthrough**: site-level toggle with upstream protocol selection (Auto / Cleartext h2c / TLS HTTP/2), path-rule backend protocols `gRPC (cleartext h2c)` and `gRPCS (TLS HTTP/2)`, explicit WAF protection scope, and automatic TCP / TLS(h2) health-check probing for gRPC origins. |
 | >v1.3.25 (unreleased) | Added **Upstream SNI** configuration (Auto, Passthrough Visitor Host, Use Site Domain, and Custom Domain modes across standard proxying, load balancing, HTTPS path routes, and website diagnostics), plus quick-jump links for Upstream SNI and Skip Cert Verify on the HTTPS backend section header. |
 | v1.3.25 | Added "Static Site and Static File Directories": static sites and path rules (static files) must use a directory under the built-in `data/static_site` or one declared in `security.static_site_allowed_dirs` in `conf/config.yml`; saved directories that are not changed keep working. SamWaf's own configuration, data and key files are not served through static sites; startup reviews existing static directories and lists and records findings in Security Audit. |
 | v1.3.25 | Write operations for sites, path routes, load balancing, site groups and site import require the Security Administrator or Super Administrator role; the Audit Administrator is read-only. See the role permissions in [Account Management](./Account.md). |
