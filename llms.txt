@@ -168,7 +168,7 @@
 - [访问日志](https://doc.samwaf.com/guide/VisitLog.html): 访问日志：访问日志页面记录每一次经过 WAF 的 原始访问请求 ，无论放行、阻止还是禁止都会逐条记录，便于按时间、网站、来源 IP、规则、状态码等多种条件检索单条访问，并下钻到完整的访问详情。 提示：访问日志按「逐条请求」展示；如需以 来源 IP 为维度 聚合查看触发规则的攻击情况，请使用「风险日志」。
 - [参数设置](https://doc.samwaf.com/guide/VpConfig.html): 参数设置：参数设置用于集中管理 SamWaf 管理端自身 的安全与访问相关配置，对应 conf/config.yml 中的相关项，可在界面修改并即时保存。 限制可以访问 SamWaf 管理端的来源 IP，支持 CIDR。填写后点击「保存」生效。
 - [网站访问诊断](https://doc.samwaf.com/guide/WebsiteDiagnostic.html): 网站访问诊断：网站配错（域名/端口与真实访问不匹配、源站 HTTPS 证书不被信任、源站不可达）时，页面上往往只有一个"打不开"。「网站访问诊断」从 SamWaf 服务器视角 分段模拟真实访问的每个环节，逐段展示请求/响应报文与连接细节，异常时给出对应的处理建议。 诊断是 服务器上的独立探测…
-- [快速上手](https://doc.samwaf.com/quickstart/): 快速上手：强烈建议您在测试环境测试充分在上生产，如遇到问题请及时反馈 下载前请查看 支持的系统 ，按操作系统、CPU 架构和部署方式选择安装包或镜像。
+- [快速上手](https://doc.samwaf.com/quickstart/): 快速上手：强烈建议您在测试环境测试充分再上生产，如遇到问题请及时反馈 下载前请查看 支持的系统 ，按操作系统、CPU 架构和部署方式选择安装包或镜像。
 - [支持的系统](https://doc.samwaf.com/quickstart/supported-systems.html): 支持的系统：未列出的版本不代表不支持；部署前请在自己的环境中试跑。欢迎补充你实际用过的操作系统完整版本、CPU 架构。
 - [版本发布](https://doc.samwaf.com/quickstart/Update.html): 版本发布：感谢以下来自 GitHub、Gitee 及社区的贡献者（排名不分先后） @llooow, @wangpenga999, @yuleigit, @MeGaster-L, @edwardho1994, @Lvshujun0918, 云知, @wishday, @wxf26054, @BNDong,…
 - [小皮面板部署](https://doc.samwaf.com/quickstart/xppanel-install.html): 小皮面板部署：关于 小皮面板 的安装部署与基础功能介绍，请参考 小皮面板 官方文档 。在完成了 小皮面板 的安装部署后，根据提示网址打开浏览器进入 小皮面板，如下界面。
