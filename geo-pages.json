@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-16T04:47:38.480Z"
+      "lastmod": "2026-12-17T05:38:50.577Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-16T04:47:38.480Z"
+      "lastmod": "2026-12-17T05:38:50.577Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -321,8 +321,8 @@
     {
       "url": "https://doc.samwaf.com/en/guide/OneKeyMod.html",
       "title": "One-Key Modify",
-      "description": "One-Key Modify: Since only one program can occupy a given web port (80, 443) on a single server, to make SamWaf the front-end proxy you need to change the port 80 occupied by BT Panel's Nginx to 81, and 443 to 444. To simplify deployment,…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "description": "One-Key Modify: Since only one program can occupy a given web port (80, 443) on a single server, to make SamWaf the front-end proxy you need to change the backend Nginx port 80 to 81 and 443 to 444. To simplify deployment, SamWaf provides…",
+      "lastmod": "2026-12-17T05:38:20.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/OpenPlatform.html",
@@ -460,7 +460,7 @@
       "url": "https://doc.samwaf.com/en/guide/VisitLog.html",
       "title": "Visit Log",
       "description": "Visit Log: The Visit Log page records every raw access request that passes through the WAF. Whether allowed, blocked or forbidden, each request is logged individually, so you can search single accesses by many conditions — time, website,…",
-      "lastmod": "2026-12-14T10:37:59.000Z"
+      "lastmod": "2026-12-17T05:38:20.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/VpConfig.html",
@@ -735,8 +735,8 @@
     {
       "url": "https://doc.samwaf.com/guide/OneKeyMod.html",
       "title": "一键修改",
-      "description": "一键修改：由于单台服务器同一个 Web 端口（80、443）只能被一个程序占用，若要让 SamWaf 作为前置代理，需要把宝塔 Nginx 占用的 80 端口改为 81、443 端口改为 444。为方便用户部署，SamWaf 提供一键修改宝塔 Web 端口的功能，并记录每次修改历史，支持一键还原。…",
-      "lastmod": "2026-11-27T05:33:34.000Z"
+      "description": "一键修改：由于单台服务器同一个 Web 端口（80、443）只能被一个程序占用，若要让 SamWaf 作为前置代理，需要把后端 Nginx 占用的 80 端口改为 81、443 端口改为 444。为方便用户部署，SamWaf 提供一键修改标准 Nginx 及宝塔、小皮面板等常见环境虚拟主机 Web…",
+      "lastmod": "2026-12-17T05:38:20.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/OpenPlatform.html",
@@ -874,7 +874,7 @@
       "url": "https://doc.samwaf.com/guide/VisitLog.html",
       "title": "访问日志",
       "description": "访问日志：访问日志页面记录每一次经过 WAF 的 原始访问请求 ，无论放行、阻止还是禁止都会逐条记录，便于按时间、网站、来源 IP、规则、状态码等多种条件检索单条访问，并下钻到完整的访问详情。 提示：访问日志按「逐条请求」展示；如需以 来源 IP 为维度 聚合查看触发规则的攻击情况，请使用「风险日志」。",
-      "lastmod": "2026-12-14T10:37:59.000Z"
+      "lastmod": "2026-12-17T05:38:20.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/VpConfig.html",
