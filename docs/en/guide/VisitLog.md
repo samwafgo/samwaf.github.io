@@ -81,15 +81,20 @@ Fill in the conditions in the top form as needed, click **Search** to run the qu
 
 ::: tip About "Fold repeated security events"
 For security events sharing the same site + source IP + matched rule, at most **K** full records (with payload) are
-stored per minute; additional events skip the detail tables (0 = no folding, default 0).
+stored per minute; additional events skip the detail tables. Three modes are supported:
 
-- Folded events are still counted in visit statistics, IP tags, CC counters and ban decisions, and file logging /
-  Kafka export are unaffected - dashboard numbers and blocking behave exactly as before; only the number of detail
-  rows in the log lists shrinks.
-- When investigating an attack, read the counts from statistics and IP tags, and the technique samples from the
-  retained details (up to K per source per minute, enough for analysis).
-- When facing mass identical requests or a log queue backlog, set it to a small value such as **5** to cap detail
-  writes at K records per minute per source. Keep it at 0 when you need per-event auditing.
+- **Off (Store all, `0`, default)**: every detail row is persisted. If the in-memory detector observes sustained
+  high-frequency repeated attacks for 3 consecutive minutes, an adaptive banner appears at the top of the **Overview
+  Dashboard** and below this setting with a tier-based recommended cap (medium `20` / high `10` / burst `5` per minute)
+  and estimated write savings, offering one-click apply, switch to Auto Protection, or 7-day dismiss.
+- **Auto Protection (`-1`)**: stores all rows under normal traffic; automatically activates the tier cap (`20 / 10 / 5`)
+  after 3 consecutive burst minutes (tightening if pressure escalates) and restores full storage after 10 quiet minutes,
+  showing the active cap and folded count live below this field.
+- **Fixed per-minute cap (positive integer `K`)**: always caps detail writes at `K` records per minute per source.
+
+In all modes, folded events are still counted in visit statistics, IP tags, CC counters and ban decisions, and file
+logging / Kafka export are unaffected — dashboard numbers and blocking behave exactly as before; only the number of
+detail rows in the log lists shrinks.
 :::
 
 ::: tip About "Access log mode"
@@ -196,7 +201,7 @@ and refreshes itself when it finishes. It applies immediately on save, with no r
 - **The Request filter disappeared after switching to the Access Log view.** That filter matches payload text and exists only in the Security Events view. In the Access Log view, use the User-Agent / Referer column filters instead.
 - **I excluded an IP, so why does it still show up in traffic statistics?** Exclusion applies to logs and request counts; inbound and outbound bytes are metered by the engine outside the log path, so they still appear on the traffic charts. That is expected.
 - **A partition shows "file missing" in the archive dropdown, or a query says some partitions were skipped.** The partition's record still exists but its archive file (an archive table on MySQL / PostgreSQL) is gone - usually because the file was deleted by hand. If the message says the file exists but contains no data, the file was replaced or emptied. All other partitions are queried as usual. Once you are sure you don't need it, delete the record under Partitions. History archive files are only ever read; queries never modify them.
-- **How do I cut log volume?** Under attack, when detail writes become the bottleneck, set "Fold repeated security events" to 5 (counts are unaffected). For everyday volume, set the access log mode to "Sampled" first, or list your office exit and probe machines in the global exclude-IP list. Use "Security events only" only when you really need the savings, accepting the loss of CC threshold recommendations and the rest.
+- **How do I cut log volume?** Under attack, when detail writes become the bottleneck, switch "Fold repeated security events" to **Auto Protection** (full storage normally, automatic burst capping with recovery) or set a fixed cap such as **5 / 10** (counts and bans are unaffected). For everyday volume, set the access log mode to "Sampled" first, or list your office exit and probe machines in the global exclude-IP list. Use "Security events only" only when you really need the savings, accepting the loss of CC threshold recommendations and the rest.
 - **A visitor shows me the identifier from the block page - how do I look it up?** Paste it into the **Visit Identifier** field; no date or partition selection is needed. Every block during a CC ban window leaves a narrow row with the rule "CC ban", so each identifier on the page maps to a queryable record. These rows keep metadata only and do not store a duplicate copy of the request payload.
 - **Why does a request still return 403 after clicking "Whitelist Field (Path + Field)"?** First check whether `rule_chain_mode` is set to `1` (Rule-First mode; under the default `0`, custom rules run after built-in SQLI/XSS/RCE/DIR checks — the dialog warns and offers a one-click checkbox when it is `0`). If it is already `1`, verify the target path matches the request and check the new block log's attribution bar to see if another parameter triggered detection.
 
@@ -204,6 +209,7 @@ and refreshes itself when it finishes. It applies immediately on save, with no r
 
 | Date | Applies to | Description |
 | --- | --- | --- |
+| 2026-12-16 | Unreleased (after v1.3.25) / Vue2 and Vue3 frontend v1.3.366 | Upgraded "Fold repeated security events" to 3 modes (Off / Auto Protection / Fixed cap) with in-memory high-frequency attack detection and a one-click dashboard recommendation banner; improved encrypted SQLite concurrency, periodic lightweight WAL checkpointing, and route-switch query cancellation. |
 | 2026-12-14 | Unreleased (after v1.3.25) | Added a Detection Attribution summary bar (SQLI/XSS/RCE/DIR location, field, fingerprint, and masked snippet) and one-click Path + Field whitelisting (`RF.AllowField` create/merge with optional `rule_chain_mode=1` switch and Security Audit logging) to the Visit Detail page. |
 | 2026-11-18 | Backend v1.3.25-beta.12 / Vue2 and Vue3 frontend v1.3.336 | Added folding for repeated security events to cap detail records per minute. Folding is off by default. Statistics and blocking are unaffected. |
 | 2026-10-29 | v1.3.25-beta.9 | Background exports across three log database engines, JSONL/CSV/encrypted SQLite, short-lived tickets and manifest checks; only the two metadata tables are exported. |

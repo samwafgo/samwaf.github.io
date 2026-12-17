@@ -2,11 +2,15 @@
 
 ## Overview
 
-Since only one program can occupy a given web port (80, 443) on a single server, to make SamWaf the front-end proxy you need to change the port 80 occupied by BT Panel's Nginx to 81, and 443 to 444. To simplify deployment, SamWaf provides a one-click way to modify the BT Panel web port, keeps a history of each change, and supports one-click restore.
+Since only one program can occupy a given web port (80, 443) on a single server, to make SamWaf the front-end proxy you need to change the backend Nginx port 80 to 81 and 443 to 444. To simplify deployment, SamWaf provides a one-click way to modify virtual host web ports for standard Nginx, Baota Panel, Xiao Pi Panel, and similar environments, keeps a history of each change, and supports one-click restore.
+
+::: info Note
+SamWaf has no affiliation with Baota Panel, Xiao Pi Panel, or any other web panel. This feature is provided solely for user deployment convenience.
+:::
 
 This page has two tabs:
 
-- **Port One-click Modify**: switch BT Panel Nginx ports 80/443 (below, Linux only).
+- **Port One-click Modify**: switch ports 80/443 for standard Nginx, Baota Panel, or Xiao Pi Panel (below, Linux only).
 - **Batch Import Sites**: extract sites from an Nginx configuration in bulk and add them as protected hosts (see the "Batch Import Sites" section at the end).
 
 > "Port One-click Modify" is available on Linux only.
@@ -15,13 +19,16 @@ This page has two tabs:
 
 ## Steps
 
-### 1. Confirm the BT Panel Nginx Configuration Path
+### 1. Select or Confirm the Nginx Config Directory
 
-The input box at the top is the "BT Panel Nginx configuration default path", with a default value of `/www/server/panel/vhost/nginx`. If your environment differs, change it to the actual path first.
+The top bar provides a "Directory Preset" selector and an "Nginx Config Directory" input box:
+
+- When the page opens, SamWaf automatically performs a read-only check for common directories on the host (standard Nginx `conf.d`/`vhost`/`sites-enabled`, Baota Panel `/www/server/panel/vhost/nginx`, Xiao Pi Panel `/xp/panel/vhost/nginx`). If an existing directory is found, it is automatically selected and filled in, with a "Detected" label next to the option.
+- You can also switch presets manually or enter a custom path in "Nginx Config Directory".
 
 ### 2. Run One-Key Modify
 
-Click the "One-Click Modify" button. The system changes port 80 to 81 and port 443 to 444 in the BT Panel Nginx configuration, and adds a record in the list below.
+Click the "One-Click Modify" button. The system changes port 80 to 81 and port 443 to 444 in `.conf` files under the target directory, and adds a record in the list below. After modification, restart Nginx in your panel or on the server for the changes to take effect.
 
 ### 3. View Modification Records
 
@@ -41,7 +48,7 @@ Click "Delete" and confirm to remove the modification record.
 
 | Field | Description |
 | --- | --- |
-| Operating System | The OS type where the modification was made |
+| Operating System | The environment type automatically identified from the path (e.g. Nginx / Baota Panel / Xiao Pi Panel) |
 | File Path | The path of the modified configuration file |
 | Is Restore | Restore status: Not Restore / Restored |
 | Creation Time | When the modification record was created |
@@ -50,7 +57,7 @@ Click "Delete" and confirm to remove the modification record.
 
 ## Batch Import Sites
 
-On the "Batch Import Sites" tab you can convert Nginx site configurations into SamWaf "protected hosts" in bulk, which makes it easy to add many sites quickly when onboarding environments such as BT Panel. You can also open this tab by clicking the "Batch Import Nginx Sites" button on the "Protected Hosts" page.
+On the "Batch Import Sites" tab you can convert Nginx site configurations into SamWaf "protected hosts" in bulk, which makes it easy to add many sites quickly when onboarding standard Nginx, Baota Panel, Xiao Pi Panel, or similar environments. You can also open this tab by clicking the "Batch Import Nginx Sites" button on the "Protected Hosts" page.
 
 > This feature only reads and parses the configuration; it never modifies any Nginx file.
 
@@ -63,7 +70,7 @@ Clicking "Add Selected Hosts" creates protected hosts, which is a site import wr
 ### 1. Choose the Config Source
 
 - **Paste Text**: paste the Nginx `server { ... }` configuration into the text box; multiple server blocks are supported at once.
-- **Scan Directory**: enter the BT Panel Nginx vhost directory (default `/www/server/panel/vhost/nginx`); the system reads and parses the `.conf` files in that directory. For security, the scan directory must be a BT Panel vhost directory (the path must contain `server/panel/vhost`), and only `.conf` files are read.
+- **Scan Directory**: pick a directory from "Directory Preset" or enter one manually (e.g. `/etc/nginx/conf.d`, `/www/server/panel/vhost/nginx`, or `/xp/panel/vhost/nginx`); the system reads and parses `.conf` files in that directory. For security, only supported standard Nginx or panel vhost directories are allowed (the path must contain `nginx/conf.d`, `nginx/vhost`, `nginx/sites-enabled`, `server/panel/vhost`, or `xp/panel/vhost`), and only `.conf` files are read.
 
 After clicking "Parse", each `server` block produces one host candidate to be added.
 
@@ -100,5 +107,5 @@ Click "Add Selected Hosts". The system creates the protected hosts one by one an
 
 - **Can I use it on Windows?** "Port One-Key Modify" is Linux only; the "Paste Text" mode of "Batch Import Sites" is not restricted to any OS.
 - **How do I revert the change?** Find the corresponding "Not Restore" record in the list and click "Restore" to revert to the pre-modification content.
-- **The Scan Directory reports "directory is not within the allowed range"?** For security, the scan directory must be a BT Panel Nginx vhost directory (the path must contain `server/panel/vhost`). Use the correct vhost directory, or switch to the "Paste Text" mode.
+- **The Scan Directory reports "directory is not within the allowed range"?** For security, scanning and one-click modification only allow standard Nginx, Baota Panel, or Xiao Pi Panel vhost directories (the path must contain `nginx/conf.d`, `nginx/vhost`, `nginx/sites-enabled`, `server/panel/vhost`, or `xp/panel/vhost`). Use a supported vhost directory, or switch to the "Paste Text" mode.
 - **An imported HTTPS site is unreachable after being added?** An HTTPS site needs a certificate bound for public port 443. Select a configured certificate in the "SSL Cert" field of the Batch Edit bar before adding, or add the certificate afterward on the Protected Hosts page.
