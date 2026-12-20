@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-17T05:38:50.577Z"
+      "lastmod": "2026-12-20T03:52:45.461Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-17T05:38:50.577Z"
+      "lastmod": "2026-12-20T03:52:45.461Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -201,8 +201,8 @@
     {
       "url": "https://doc.samwaf.com/en/guide/DataRetention.html",
       "title": "Data Retention Policy",
-      "description": "Data Retention Policy: The Data Retention Policy lets you configure how long various statistics / log data are kept. SamWaf automatically cleans up historical data every day at 04:30 according to the policies set here, preventing the…",
-      "lastmod": "2026-10-09T02:14:04.000Z"
+      "description": "Data Retention Policy: System Settings -> Data Retention Policy is the unified lifecycle console for SamWaf's databases, organized into two tabs by database: Suffixes _02 , _03 are split sequence numbers, not calendar days",
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/FileManage.html",
@@ -340,7 +340,7 @@
       "url": "https://doc.samwaf.com/en/guide/Owasp.html",
       "title": "OWASP Rule Set Management",
       "description": "OWASP Rule Set Management: The OWASP Core Rule Set (CRS) online management page manages SamWaf's built-in OWASP CRS rules (powered by the Coraza engine). It brings rule browsing, tuning, hit statistics, online upgrade, sandbox testing,…",
-      "lastmod": "2026-06-30T06:56:14.000Z"
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/PrivateInfo.html",
@@ -460,7 +460,7 @@
       "url": "https://doc.samwaf.com/en/guide/VisitLog.html",
       "title": "Visit Log",
       "description": "Visit Log: The Visit Log page records every raw access request that passes through the WAF. Whether allowed, blocked or forbidden, each request is logged individually, so you can search single accesses by many conditions — time, website,…",
-      "lastmod": "2026-12-17T05:38:20.000Z"
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/VpConfig.html",
@@ -615,8 +615,8 @@
     {
       "url": "https://doc.samwaf.com/guide/DataRetention.html",
       "title": "数据保留策略",
-      "description": "数据保留策略：数据保留策略用于配置各类统计 / 日志数据的留存规则。SamWaf 会在 每天凌晨 04:30 按照这里设置的策略自动清理历史数据，避免数据库无限增长占用磁盘。 页面顶部提示：策略由系统预置， 只可编辑「保留天数 / 保留行数」和「启用状态」 ，不能新增或删除策略条目（目标表、归属库、时间字段等均为系统…",
-      "lastmod": "2026-10-09T02:14:04.000Z"
+      "description": "数据保留策略：「系统设置 → 数据保留策略」是 SamWaf 统一管理数据库存储生命周期的总控台，按归属库分为两个页签： 表名后缀 _02 、 _03 是序号，不是日期",
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/FileManage.html",
@@ -754,7 +754,7 @@
       "url": "https://doc.samwaf.com/guide/Owasp.html",
       "title": "OWASP 规则集管理",
       "description": "OWASP 规则集管理：OWASP 核心规则集（CRS）在线管理页面，用于管理 SamWaf 内置的 OWASP CRS（基于 Coraza 引擎）规则。它把规则查看、调参、命中统计、在线升级、沙盒测试、变更记录和使用说明整合在一个页面，通过顶部的标签页（Tab）切换。 支持的能力包括：规则列表查看、启用 / 禁用…",
-      "lastmod": "2026-06-30T06:56:14.000Z"
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/PrivateInfo.html",
@@ -874,7 +874,7 @@
       "url": "https://doc.samwaf.com/guide/VisitLog.html",
       "title": "访问日志",
       "description": "访问日志：访问日志页面记录每一次经过 WAF 的 原始访问请求 ，无论放行、阻止还是禁止都会逐条记录，便于按时间、网站、来源 IP、规则、状态码等多种条件检索单条访问，并下钻到完整的访问详情。 提示：访问日志按「逐条请求」展示；如需以 来源 IP 为维度 聚合查看触发规则的攻击情况，请使用「风险日志」。",
-      "lastmod": "2026-12-17T05:38:20.000Z"
+      "lastmod": "2026-12-20T03:52:13.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/VpConfig.html",
