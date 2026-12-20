@@ -36,7 +36,8 @@ Key parameters:
 - **Detection Paranoia Level**: must be ≥ the blocking PL; rules above the blocking PL are only logged, not blocked; default 2.
 - **Inbound / Outbound Anomaly thresholds**: blocking is triggered only when the cumulative risk score reaches this value. Inbound official default is 5 (SamWaf is more lenient); outbound default is 4.
 - **Early blocking**: when on, an extra evaluation is done in Phase 1 (after reading only the request headers). Regardless of this switch, the standard Phase 2 blocking (after reading the request body) always applies.
-- **Request body size limit / in-memory limit / inspection byte limit**: control how much of the request body Coraza buffers and inspects, in bytes; `0` usually means use the default.
+- **Request body size limit / in-memory limit**: control Coraza's hard body limit and in-memory spill threshold, in bytes; `0` keeps the `coraza.conf` defaults (~12.5 MB / 128 KB).
+- **Body inspect limit (`body_inspect_limit`)**: caps only the prefix bytes fed to Coraza rules while **always forwarding the full request body untouched to the upstream**. Presets: `0` = default 1 MB (recommended; prevents large uploads from hitting `OWASP:0`), `>0` = custom prefix cap, `-1` = explicit unlimited (full-body inspection, subject to Coraza's hard limit). Choosing `-1` or a cap larger than the hard limit shows an inline conflict warning.
 - **CRS transaction variables (tx.*)**: written as `SecAction setvar` to `overrides/00-tuning.conf` — safer than overriding rules directly and not lost when CRS is upgraded.
 
 > If you only want to skip OWASP inspection for specific URLs or IPs, there is no need to change global parameters — use the "URL Whitelist" or "IP Whitelist".
@@ -114,3 +115,10 @@ Built-in usage notes that introduce OWASP CRS concepts and how to use each featu
 - **Why are hit statistics empty?** Data only appears after requests pass through OWASP inspection, and statistics reset to zero on restart.
 - **How do I allow certain requests without changing global parameters?** Use the "URL Whitelist" or "IP Whitelist" to skip OWASP inspection for specific URLs / IPs.
 - **Do I need to restart after tuning?** No. Tuning and rule changes hot-reload automatically.
+- **How do I fix `OWASP:0(请求体超限)` when uploading large files?** `OWASP:0` is Coraza's built-in body-size limit interruption (not a CRS rule). In **Tuning**, keep **Body Inspect Limit (`body_inspect_limit`)** at `Default 1 MB (0)` or `512 KB` instead of `-1 (Unlimited)` — Coraza inspects only the prefix while the full file is proxied untouched.
+
+## Update History
+
+| Date | Applies to | Description |
+| --- | --- | --- |
+| 2026-12-17 | Unreleased (after v1.3.26-beta.1) | Defaulted `body_inspect_limit=0` to 1 MB prefix inspection (full request body still proxied untouched), added explicit `-1` (unlimited) preset and inline conflict warnings, and labeled `OWASP:0` body-limit blocks with direct navigation from Visit Detail to OWASP Tuning. |
