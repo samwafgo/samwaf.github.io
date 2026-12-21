@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/api/operations.html</loc>
-    <lastmod>2026-12-20T03:52:45.461Z</lastmod>
+    <lastmod>2026-12-21T09:59:26.551Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/dev/</loc>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/api/operations.html</loc>
-    <lastmod>2026-12-20T03:52:45.461Z</lastmod>
+    <lastmod>2026-12-21T09:59:26.551Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/dev/</loc>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/</loc>
-    <lastmod>2026-12-15T08:46:23.000Z</lastmod>
+    <lastmod>2026-12-21T09:58:57.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/AccessAccount.html</loc>
@@ -187,6 +187,10 @@
   <url>
     <loc>https://doc.samwaf.com/en/guide/Ldp.html</loc>
     <lastmod>2026-06-30T03:33:05.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://doc.samwaf.com/en/guide/LiveIncident.html</loc>
+    <lastmod>2026-12-21T09:58:57.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/en/guide/LogExport.html</loc>
@@ -338,7 +342,7 @@
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/</loc>
-    <lastmod>2026-12-15T08:46:23.000Z</lastmod>
+    <lastmod>2026-12-21T09:58:57.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/AccessAccount.html</loc>
@@ -463,6 +467,10 @@
   <url>
     <loc>https://doc.samwaf.com/guide/Ldp.html</loc>
     <lastmod>2026-06-30T03:33:05.000Z</lastmod>
+  </url>
+  <url>
+    <loc>https://doc.samwaf.com/guide/LiveIncident.html</loc>
+    <lastmod>2026-12-21T09:58:57.000Z</lastmod>
   </url>
   <url>
     <loc>https://doc.samwaf.com/guide/LogExport.html</loc>
