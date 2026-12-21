@@ -28,6 +28,7 @@
 - [批量任务](./BatchTask.md)
 
 ## 数据分析
+- [实时安全动态与态势事件](./LiveIncident.md)
 - [访问分析](./Analysis.md)
 - [来源与路径分析](./SourcePathAnalysis.md)
 - [蜘蛛识别](./Spider.md)

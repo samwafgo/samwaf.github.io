@@ -36,6 +36,7 @@ export const enSidebar = sidebar({
             text: "Data Analysis",
             collapsible: true,
             children: [
+                "/en/guide/LiveIncident.md",
                 "/en/guide/Analysis.md",
                 "/en/guide/SourcePathAnalysis.md",
                 "/en/guide/Spider.md",

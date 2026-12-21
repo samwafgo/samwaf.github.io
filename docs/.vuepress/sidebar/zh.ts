@@ -36,6 +36,7 @@ export const zhSidebar = sidebar({
             text: "数据分析",
             collapsible: true,
             children: [
+                "/guide/LiveIncident.md",
                 "/guide/Analysis.md",
                 "/guide/SourcePathAnalysis.md",
                 "/guide/Spider.md",

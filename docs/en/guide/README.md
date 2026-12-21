@@ -28,6 +28,7 @@ Every feature page in the admin console carries a blue info bar that explains in
 - [Batch Task](./BatchTask.md)
 
 ## Data Analysis
+- [Live Security Feed & Incident Events](./LiveIncident.md)
 - [Access Analytics](./Analysis.md)
 - [Source & Path Analysis](./SourcePathAnalysis.md)
 - [Spider Identification](./Spider.md)
