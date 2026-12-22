@@ -22,6 +22,7 @@ export const enSidebar = sidebar({
                 "/en/guide/FirewallIPBlock.md",
                 "/en/guide/ThreatIP.md",
                 "/en/guide/CDNIP.md",
+                "/en/guide/BotPack.md",
                 "/en/guide/IPLookup.md",
                 "/en/guide/IPBan.md",
                 "/en/guide/CacheRule.md",

@@ -22,6 +22,7 @@ export const zhSidebar = sidebar({
                 "/guide/FirewallIPBlock.md",
                 "/guide/ThreatIP.md",
                 "/guide/CDNIP.md",
+                "/guide/BotPack.md",
                 "/guide/IPLookup.md",
                 "/guide/IPBan.md",
                 "/guide/CacheRule.md",

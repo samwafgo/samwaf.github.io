@@ -118,3 +118,8 @@ The four operations in the row's operation column (and the yellow banner) behave
 - **An overseas feed fails or is very slow.** Feeds such as github / abuse.ch / spamhaus are overseas and may be slow to reach from certain regions or require your own network; content and availability are the source's responsibility.
 - **How do I make subscribed IPs block at the system layer?** When adding or editing a channel, set **Landing Layer** to "System Firewall" or "Both" (system-layer landing depends on the OS firewall environment — see the prerequisites of [Firewall IP Block](/en/guide/FirewallIPBlock.html)).
 - **Where can I browse the actual subscribed IPs?** Subscribed IPs are not written into the IP Blacklist row-by-row; use **View IPs** in this feature's "Subscription Source" summary view, or the "Subscription Source" tab on the Firewall IP Block / IP Blacklist pages.
+
+
+**Q: What if a public Threat IP feed (such as USTC) blocks legitimate search engine crawlers like Bingbot or Googlebot?**
+
+The **Exclusions** dialog includes an **Auto-exclude verified search engine official IP ranges** toggle (enabled by default, linked to the [Search Engine Bot Pack](./BotPack.md)). When enabled, official CIDRs of active built-in search engines are automatically excluded—and cleanly subtracted from broader supernets—during Threat IP sync and firewall reconciliation, while malicious IPs spoofing crawler User-Agents remain blocked.
