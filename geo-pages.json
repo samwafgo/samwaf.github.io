@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-21T09:59:26.551Z"
+      "lastmod": "2026-12-22T14:17:10.376Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-21T09:59:26.551Z"
+      "lastmod": "2026-12-22T14:17:10.376Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -94,7 +94,7 @@
       "url": "https://doc.samwaf.com/en/guide/",
       "title": "Main Features",
       "description": "Main Features: Every page has an info bar at the top Every feature page in the admin console carries a blue info bar that explains in one sentence what the page is for. Pages with more to say show a Details link on the right: short…",
-      "lastmod": "2026-12-21T09:58:57.000Z"
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/AccessAccount.html",
@@ -173,6 +173,12 @@
       "title": "Custom Blocking Response Page",
       "description": "Custom Blocking Response Page: The custom blocking response page lets you customize what the WAF returns to a visitor when it blocks a request. You can configure a dedicated response code, response content, and response headers per…",
       "lastmod": "2026-12-11T10:08:12.000Z"
+    },
+    {
+      "url": "https://doc.samwaf.com/en/guide/BotPack.html",
+      "title": "Search Engine Bot Pack",
+      "description": "Search Engine Bot Pack: The Search Engine Bot Pack centrally manages official crawler signatures (User-Agent keywords, official CIDR ranges, and reverse DNS PTR suffixes) as well as user-defined crawlers: To prevent misconfiguration…",
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/CacheRule.html",
@@ -436,7 +442,7 @@
       "url": "https://doc.samwaf.com/en/guide/ThreatIP.html",
       "title": "Threat Intelligence IP Subscription",
       "description": "Threat Intelligence IP Subscription: Threat Intelligence IP Subscription lets you subscribe to multiple threat-intel IP feeds. It performs a daily full pull with automatic incremental landing into the WAF app layer and/or the system…",
-      "lastmod": "2026-11-16T11:58:07.000Z"
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/Tunnel.html",
@@ -514,7 +520,7 @@
       "url": "https://doc.samwaf.com/guide/",
       "title": "主要功能",
       "description": "主要功能：管理端每个功能页顶部都有一条蓝色说明条，一句话讲清这个页面是做什么的。说明较多的页面右侧会有 详细说明 ：内容不多时原地展开，内容较多时从右侧滑出面板。面板里还有 查看完整文档 链接，直达本手册对应章节（界面切成英文时会自动打开英文文档）。",
-      "lastmod": "2026-12-21T09:58:57.000Z"
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/AccessAccount.html",
@@ -593,6 +599,12 @@
       "title": "自定义拦截响应界面",
       "description": "自定义拦截响应界面：自定义拦截响应界面用于自定义 WAF 拦截请求时返回给访客的内容。你可以为不同网站、不同攻击类型配置专属的响应代码、响应内容和响应 Header，让拦截页面更友好或更贴合业务。 如需修改或删除，可在列表操作列点击 编辑 或 删除 。",
       "lastmod": "2026-12-11T10:08:12.000Z"
+    },
+    {
+      "url": "https://doc.samwaf.com/guide/BotPack.html",
+      "title": "搜索引擎爬虫库",
+      "description": "搜索引擎爬虫库：「搜索引擎爬虫库」用于集中管理主流搜索引擎爬虫的官方特征（UA 关键字、官方 CIDR 网段与反向解析域名后缀）以及用户自定义爬虫，解决以下常见痛点： 若某搜索引擎临时启用了尚未进入官方包的新网段，可随时手动补充：",
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/CacheRule.html",
@@ -856,7 +868,7 @@
       "url": "https://doc.samwaf.com/guide/ThreatIP.html",
       "title": "威胁情报IP订阅",
       "description": "威胁情报IP订阅：威胁情报IP订阅可以订阅多个渠道的威胁情报 IP， 每日全量拉取并自动增量落地 到 WAF 应用层和/或系统防火墙（ipset）。上万~十万条已针对性能做过优化。 页面顶部有一条说明条： 订阅多个渠道的威胁情报IP，每日全量拉取并自动增量落地到 WAF 应用层 / 系统防火墙…",
-      "lastmod": "2026-11-16T11:58:07.000Z"
+      "lastmod": "2026-12-22T14:16:33.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/Tunnel.html",
