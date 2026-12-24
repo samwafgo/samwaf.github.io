@@ -6,7 +6,7 @@ The OWASP Core Rule Set (CRS) online management page manages SamWaf's built-in O
 
 Supported capabilities include: viewing the rule list, enabling / disabling / overriding rules, adjusting thresholds and PL (Paranoia Level), online upgrades (preserving user changes), sandbox testing, hit statistics, and usage notes.
 
-The page has 7 tabs: **Rules, Tuning, Hit Stats, Online Upgrade, Sandbox, Change Log, Usage**.
+The page has 8 tabs: **Rules, Custom Extensions, Tuning, Hit Stats, Online Upgrade, Sandbox, Change Log, Usage**.
 
 <!-- Image: OWASP rule set management page -->
 
@@ -14,16 +14,33 @@ The page has 7 tabs: **Rules, Tuning, Hit Stats, Online Upgrade, Sandbox, Change
 
 ### 1. Rules
 
-View and manage each CRS rule.
+View and manage each CRS rule and user custom extension rule.
 
-- **Filtering**: filter by source file, severity, PL, and status (Default / Disabled / Modified); search by keyword / rule ID / description; use "My Changes" to see only rules you modified, and "Hot Reload" to apply changes immediately.
-- **Actions** per rule: **View / Enable / Disable / Override / Reset**.
+- **Filtering**: filter by source file, severity, PL, and status (Default / Disabled / Modified / Custom Ext); search by keyword / rule ID / description; use "My Changes" quick filters (including **Custom Ext** count) and "Hot Reload" to apply changes immediately.
+- **Actions**: for built-in CRS rules: **View / Enable / Disable / Override / Reset**; for user custom extension rules, click **Edit in Custom Ext** to jump directly to the file editor.
   - **Disable**: adds a `SecRuleRemoveById` entry to `overrides/10-disabled-rules.conf` without modifying the original rule files; takes effect after hot reload.
-  - **Override**: edit the rule content using Coraza / ModSecurity syntax; saved to `overrides/20-custom-rules.conf` and **not overwritten by upstream upgrades**.
+  - **Override**: edit the rule content using Coraza / ModSecurity syntax; validated via in-memory pre-compilation before writing to `overrides/20-custom-rules.conf` and **not overwritten by upstream upgrades**.
   - **AI Analyze**: optionally send the rule content and metadata to the AI assistant to explain the rule's protection intent, trigger conditions, and possible false-positive scenarios (confirm the content before sending).
 - **Field meanings**: the detail view explains rule ID, execution phase (Phase 1–5), severity, Paranoia Level, tags, description, directive type, etc.
 
 <!-- Image: Rules tab -->
+
+### 1b. Custom Extensions
+
+Manage custom extension `.conf` files under `data/owasp/overrides/` (such as targeted CRS exclusions via `ctl:ruleRemoveTargetById` or custom `SecRule` entries):
+
+- **File ownership isolation**: `05-user-vars.conf`, `10-disabled-rules.conf`, and `20-custom-rules.conf` are system-managed (read-only in the UI). User custom extensions live in **`30-*.conf` – `99-*.conf`** and are **never overwritten** by CRS upgrades or built-in rule overrides.
+- **Online lifecycle**: create new extension files, edit inline, toggle individual files on/off (disabled files are renamed to `.conf.disabled` without losing content), and delete files; all actions are recorded in **Change Log**.
+- **Security & validate-before-commit guardrails**:
+  - **Validate Only** and **Validate & Save Reload** compile a full candidate Coraza WAF instance in memory before touching disk — syntax errors or duplicate IDs are rejected with zero disk changes.
+  - Dangerous host/global directives (`Include`, `IncludeOptional`, `SecAuditLog`, `SecDebugLog`, `SecDataDir`, `SecTmpDir`, `SecUploadDir`, `SecRuleEngine`) and path traversal in `@pmFromFile`/`@ipMatchFromFile` are blocked.
+  - Built-in CRS (`900000–989999`) and SamWaf reserved ID ranges are protected; use `100000–199999` or `992000–999999` for custom rules.
+
+::: tip
+When OWASP is in `DetectionOnly` mode, custom rules here also only log without blocking. For deterministic virtual patches, prefer [Defense Rules (Go RE2 Regex)](/en/guide/Rule.md#_6-5-regular-expression-matching-go-re2).
+:::
+
+<!-- Image: OWASP Custom Extensions tab -->
 
 ### 2. Tuning
 
@@ -108,6 +125,7 @@ Built-in usage notes that introduce OWASP CRS concepts and how to use each featu
 | Default | Uses the original upstream CRS rule, unchanged. |
 | Disabled | Removed via `SecRuleRemoveById` (written to `overrides/10-disabled-rules.conf`). |
 | Modified | Overridden with custom content (written to `overrides/20-custom-rules.conf`, not overwritten by upgrades). |
+| Custom Ext | Loaded from user custom extension files (`overrides/30-*.conf` – `99-*.conf`), managed in the Custom Extensions tab. |
 
 ## FAQ
 
@@ -121,4 +139,5 @@ Built-in usage notes that introduce OWASP CRS concepts and how to use each featu
 
 | Date | Applies to | Description |
 | --- | --- | --- |
+| 2026-12-23 | Unreleased (after v1.3.26-beta.1) | Added the "Custom Extensions" tab and surfaced custom rules in the Rules list; isolated `30-*.conf` – `99-*.conf` from system-managed `05-/10-/20-` files with validate-before-commit pre-compilation, per-file toggle, and directive/ID guardrails. |
 | 2026-12-17 | Unreleased (after v1.3.26-beta.1) | Defaulted `body_inspect_limit=0` to 1 MB prefix inspection (full request body still proxied untouched), added explicit `-1` (unlimited) preset and inline conflict warnings, and labeled `OWASP:0` body-limit blocks with direct navigation from Visit Detail to OWASP Tuning. |

@@ -187,9 +187,38 @@ Each example supports three views (**Card / Table / Detail**). Click **Copy** to
 
 ### 6.4 Testing a Rule
 
-Click **Test Rule** at the bottom of the edit page to simulate a request and verify whether the rule matches, without affecting production. You can fill in: simulated IP, Host, URL, Method, User-Agent, Referer, Header, Cookies, and Body. The result shows **Rule Matched (will be blocked)** or **Rule Not Matched (will not be blocked)**, along with: the **Effective Action** (block/allow/log-only), the matched rules with their action and skipped detection modules, and the parsed location (country/province/city). Clicking Test before saving lets you confirm the rule's real effective action.
+Click **Test Rule** in the sticky action bar at the bottom (or the quick **Test Rule** button at the top-right of the code editor / script preview card) to verify whether the rule matches without affecting production. Two modes are available:
+
+- **Single Request Simulation**: fill in simulated IP, Host, URL, Method, User-Agent, Referer, Header, Cookies, and Body. The result shows **Rule Matched** or **Rule Not Matched**, the **Effective Action**, matched rule details, and parsed geo-location.
+- **Batch URL Regex Quick Test**: enter one URL per line and click **Start Test** to evaluate each line against the backend Go RE2 engine — ideal for verifying both positive (block) and negative (allow) regex samples at once.
 
 <!-- Image: Rule test dialog -->
+
+### 6.5 Regular Expression Matching (Go RE2)
+
+Native defense rules support regular expression matching powered by **Go's standard library RE2 engine** (linear-time $O(n)$, structurally immune to ReDoS backtracking, with a bounded compiled-regex cache). Rules here run independently of OWASP `DetectionOnly` mode, making them ideal for deterministic virtual patches.
+
+- **Interface editing**: choose **Regex Match (Function)** or **Regex Match Ignore Case (Function)** in the condition judgment dropdown, and set the function result to `true` (match) or `false` (not match).
+- **Manual code editing**:
+  - `RF.RegexMatch(value, pattern)`: case-sensitive regex match.
+  - `RF.RegexMatchIgnoreCase(value, pattern)`: case-insensitive regex match.
+
+Example — block Tomcat matrix-parameter path traversal (`.action;x=1/`) while allowing normal `;jsessionid=`:
+
+```grl
+rule Rtomcat_matrix "Block Tomcat matrix parameter bypass (allow jsessionid)" salience 10 {
+    when
+        RF.RegexMatch(MF.URL, "\\.action(;[^/]*)?/") == true && RF.RegexMatchIgnoreCase(MF.URL, ";jsessionid=[A-Za-z0-9_-]+") == false
+    then
+        RF.Deny();
+}
+```
+
+::: warning
+1. Go RE2 does not support PCRE lookaround (`(?=...)`, `(?!...)`, `(?<=...)`, `(?<!...)`) or backreferences (`\1`–`\9`). Split exclusions into multiple `&&` conditions as shown above; invalid patterns are rejected at save/test time.
+2. Maximum pattern length is 2048 bytes; escape backslashes inside GRL double-quoted strings (e.g. `\\.`).
+3. Running regex against `MF.BODY` is heavier than URL/Header — narrow down with a URL prefix or HTTP method condition first.
+:::
 
 ::: tip
 It is recommended to auto-generate a defense script by selecting feature values from **Log Details** with one click (see Section 1 of this page) — faster and more accurate than writing by hand.

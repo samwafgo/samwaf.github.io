@@ -73,7 +73,7 @@ Access checks run in the following order: **fixed deny list → fixed/dynamic al
 #### 1.3.1 Access Lists
 
 * **Fixed access lists**
-  - **Allowed IPs/CIDRs**: client addresses allowed to access, supporting IPv4/IPv6 and CIDR ranges, separated by commas.
+  - **Allowed IPs/CIDRs**: client addresses allowed to access, supporting IPv4/IPv6 and CIDR ranges, separated by commas. Note: filling this field enables **allowlist mode** (only listed addresses are permitted). If you only want to allow LAN/private addresses while region protection is enabled, use **Region Protection → Private / LAN IPs** instead.
   - **Denied IPs**: client addresses denied access, separated by commas. Takes precedence over the allowed list.
   - **Allowed Time Ranges**: in the format `08:00-10:00;11:00-12:00`. Separate multiple ranges with a semicolon `;`; leave empty for 24/7 access.
 
@@ -96,7 +96,9 @@ Access checks run in the following order: **fixed deny list → fixed/dynamic al
 Allow or deny access by source country/region:
 
 - After turning on **Enable region protection**, rules run from top to bottom and the first match wins. Turning the switch off keeps the rules but this check no longer denies.
-- **No rule matches** and **Unknown country** can each be set to Allow or Deny. Unknown country includes unlocatable sources, private addresses, and sources whose address family has no country database. Make sure setting Deny matches your intent.
+- **No rule matches**, **Unknown region**, and **Private / LAN IPs** can each be set to Allow or Deny:
+  - **Private / LAN IPs**: independently controls private, loopback, and link-local addresses (such as `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.1`, `::1`, `fe80::/10`, `fc00::/7`) without sharing the public **Unknown region** setting. New configurations default to Allow; existing saved configurations inherit their previous Unknown region action until updated.
+  - **Unknown region**: applies to unlocatable public sources, missing address-family geo databases, or missing province data; setting it to Deny will not block private/LAN sources when Private / LAN IPs is set to Allow.
 - Click **Add rule** to add a rule: name, condition (equals / does not equal), country (searchable), action (allow / deny), and an enabled switch. Use the operation column to move a rule up/down or delete it.
 - **Preview draft** lets you pick a country and instantly see whether the current draft would allow or deny that source, so you can verify before saving.
 - Click **Save region settings** to apply.
@@ -123,5 +125,6 @@ In this way, only authorized IPs can access port 3399, which then forwards to 33
 
 | Date | Applicable Version | Description |
 | --- | --- | --- |
+| 2026-12-24 | Unreleased | Added an independent **Private / LAN IPs** action (Allow / Deny) in tunnel region protection, decoupled from public **Unknown region**, so LAN traffic can be allowed while denying unknown public regions; added private IP support to draft preview and clarified allowlist mode in Access Lists. |
 | 2026-11-25 | v1.3.25 | Added tunnel access protection: Access Lists combines fixed allowed/denied IPs, time ranges, and the dynamic domain allowlist (public addresses only); access control fields were removed from the tunnel edit form. Added region protection (allow/deny by country/region, first matching rule wins, with a draft preview). Denied connections are logged with a `[Tunnel Protection]` prefix and the specific reason. |
 | 2026-10-14 | v1.3.25-beta.8 | Fixed IPv6 clients being unable to connect to tunnels: connections from IPv6 addresses (such as `::1` resolved from local `localhost`) were always rejected with a "failed to parse client IP" log entry (present from v1.3.18-beta.10 to v1.3.25-beta.7). IPv6 sources now go through the same allowed/denied IP and time-range checks as IPv4. |
