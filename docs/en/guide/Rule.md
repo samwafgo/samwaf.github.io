@@ -157,7 +157,7 @@ When excluding by country (such as `MF.COUNTRY != "中国"`), private/LAN/loopba
 :::
 
 ::: tip
-The `then` block expresses the action on match via action functions (`RF.Deny()` block / `RF.Allow()` allow / `RF.Log()` log-only; see Section 7). The legacy `Retract("Rxxx")` syntax still works and is equivalent to block.
+The `then` block expresses the action on match via action functions (`RF.Deny()` block / `RF.Drop()` drop connection 444 / `RF.Allow()` allow / `RF.Log()` log-only / `RF.Ban(minutes)` ban; see Section 7). The legacy `Retract("Rxxx")` syntax still works and is equivalent to block.
 :::
 
 Common function examples (excerpted from the built-in examples):
@@ -224,13 +224,14 @@ rule Rtomcat_matrix "Block Tomcat matrix parameter bypass (allow jsessionid)" sa
 It is recommended to auto-generate a defense script by selecting feature values from **Log Details** with one click (see Section 1 of this page) — faster and more accurate than writing by hand.
 :::
 
-## 7 Hit Action (Block / Allow / Log Only / Ban)
+## 7 Hit Action (Block / Drop 444 / Allow / Log Only / Ban)
 
 The action taken when a rule matches is expressed via an action function in the `then` block (Manual Code editing), or chosen from the **Hit Action** dropdown (Interface editing):
 
 | Action | Script | Description |
 | --- | --- | --- |
 | Block | `RF.Deny();` | Block the request and return the block page (default; omitting the action equals block) |
+| Drop connection (444) | `RF.Drop();` | Immediately closes the underlying TCP connection without sending any HTTP headers or body (similar to Nginx 444; takes no arguments), logging status code `444` (Connection Closed). On HTTP/2 or HTTP/3 where connection hijacking is not supported, it safely falls back to returning a `403` block page; in Log-Only mode the connection is not dropped and only an observation log is recorded |
 | Allow | `RF.Allow();` | Not blocked by custom rules on match, but later checks (SQLI/XSS/CC, etc.) still run |
 | Allow and skip given checks | `RF.Allow("CC","AI");` | Allow and skip the detection modules listed in the parentheses |
 | Allow and skip given fields | `RF.AllowField("SQLI","pass");` | Allow and skip only the named parameters/fields for a specific module while keeping all other parameters checked (Manual Code editing) |
@@ -288,7 +289,7 @@ rule Rdemo_skip_cc_ai "Intranet IPs skip CC and AI detection" salience 100 {
 Skipping only applies to checks placed **after** custom rules. Under the default order, rules run after CC and can only skip AI/Sensitive/OWASP/Anti-leech/CSRF/Upload/Captcha; to skip front checks like Bot/SQLI/XSS/CC, set **Rule Chain Mode** to "Rule First" (see 5.3).
 :::
 
-When multiple rules match with conflicting actions, the **higher salience wins**; with equal salience the effective action is chosen by **Block > Allow > Log Only**.
+When multiple rules match with conflicting actions, the **higher salience wins**; with equal salience the effective action is chosen by **Ban > Drop (444) > Block > Allow > Log Only**.
 
 <!-- Image: Hit action selection -->
 
@@ -319,7 +320,7 @@ rule Rlogin_pass_allow "Skip SQLi on login password fields" salience 10 {
 Usage notes & constraints:
 
 - Every argument must be a quoted string literal; empty field names and wildcard `*` are rejected (use `RF.Allow("SQLI")` explicitly to skip the whole module), with up to 50 fields per call.
-- Multiple `RF.AllowField(...)` calls (or combining with `RF.Allow(...)`) are allowed in the same `then` block and merged as a union; mixing with `RF.Deny()`, `RF.Ban()`, or `RF.Log()` is rejected on validation.
+- Multiple `RF.AllowField(...)` calls (or combining with `RF.Allow(...)`) are allowed in the same `then` block and merged as a union; mixing with `RF.Deny()`, `RF.Drop()`, `RF.Ban()`, or `RF.Log()` is rejected on validation.
 - When a request has malformed or ambiguous framing (such as invalid `%` escapes, multiple `Content-Type` headers, malformed multipart, or truncated oversized JSON), field-level exemptions do not apply and full fallback inspection runs.
 - Just like `RF.Allow`, set **Rule Chain Mode** to **Rule First (`rule_chain_mode=1`)** so `RF.AllowField` runs before SQLI / XSS / RCE / DIR checks.
 
@@ -331,7 +332,7 @@ A rule can be attached to **one specific site**, or to the **Global Site** (appl
 | --- | --- |
 | Only one side matches | That side is used |
 | Both match, different salience | **The higher value wins** (regardless of site or global) |
-| Both match, equal salience | Chosen by **Block > Allow > Log Only**. So on a tie, a global block overrides a site allow |
+| Both match, equal salience | Chosen by **Ban > Drop (444) > Block > Allow > Log Only**. So on a tie, a global block/drop/ban overrides a site allow |
 
 Therefore, **to make a site whitelist override a global blocking rule, the site rule's salience must be higher than the global rule's**.
 
