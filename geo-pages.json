@@ -16,7 +16,7 @@
       "url": "https://doc.samwaf.com/api/operations.html",
       "title": "API 接口索引",
       "description": "API 接口索引：本索引从随站点发布的 Swagger 规范生成，按原文展示 HTTP 方法、接口路径、分类和摘要；参数与响应结构请查看原始规范或交互文档。 下列路径直接取自 swagger.json 的 paths 键，不再次拼接 basePath 。实际调用使用自行部署的 SamWaf 管理端地址。",
-      "lastmod": "2026-12-30T00:41:15.029Z"
+      "lastmod": "2026-12-31T02:35:07.971Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/",
@@ -28,7 +28,7 @@
       "url": "https://doc.samwaf.com/dev/CLI.html",
       "title": "命令行管理",
       "description": "命令行管理：命令行适合在本机虚拟机、离线环境或部署脚本中创建、更新、查询、启停和删除网站。 site apply 会先匹配已有网站：不存在则创建，存在则合并修改，内容相同则返回 unchanged ，可重复执行同一份配置。 站点操作通过运行中的 SamWaf 管理端完成，沿用网站管理的校验和热加载。 apikey…",
-      "lastmod": "2026-11-19T03:17:52.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/dev/openapi-cookbook.html",
@@ -58,7 +58,7 @@
       "url": "https://doc.samwaf.com/en/api/operations.html",
       "title": "API operation index",
       "description": "API operation index: This index lists HTTP methods, paths, tags and summaries from the bundled Swagger specification. Tags and summaries retain the original language of the specification; they are not English translations. Paths below are…",
-      "lastmod": "2026-12-30T00:41:15.029Z"
+      "lastmod": "2026-12-31T02:35:07.971Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/",
@@ -70,7 +70,7 @@
       "url": "https://doc.samwaf.com/en/dev/CLI.html",
       "title": "Command-Line Management",
       "description": "Command-Line Management: Use the CLI to create, update, inspect, start, stop and delete websites on a local VM, in an offline environment or in deployment scripts. site apply matches an existing website first: it creates missing sites,…",
-      "lastmod": "2026-11-19T03:17:52.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/dev/openapi-cookbook.html",
@@ -87,8 +87,8 @@
     {
       "url": "https://doc.samwaf.com/en/faq/",
       "title": "Common Issues",
-      "description": "Common Issues: In the command examples below, the executable name (e.g. SamWaf64 / SamWaf64.exe ) depends on the build you actually downloaded. Common when SamWaf and the web application server run on the same machine. Move the existing…",
-      "lastmod": "2026-12-03T01:35:44.000Z"
+      "description": "Common Issues: In the command examples below, the executable name (e.g. SamWaf64 / SamWaf64.exe ) depends on the build you actually downloaded (on Linux this is typically SamWafLinux64 or SamWafLinuxArm64 ). If you installed or updated…",
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/",
@@ -364,7 +364,7 @@
       "url": "https://doc.samwaf.com/en/guide/Rule.html",
       "title": "Protection Rules",
       "description": "Protection Rules: Select the desired feature value, turn on the \"Quick Add Rule\" switch, and click on a blank space. Currently, the following data can be identified:",
-      "lastmod": "2026-12-30T00:40:53.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/guide/RunDiagnostic.html",
@@ -490,7 +490,7 @@
       "url": "https://doc.samwaf.com/en/quickstart/",
       "title": "Quick Start",
       "description": "Quick Start: It is strongly recommended to fully test in a staging environment before deploying to production. Please report any issues promptly. Check Supported Systems before downloading. Choose a package or image that matches your…",
-      "lastmod": "2026-12-10T10:09:54.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/en/quickstart/supported-systems.html",
@@ -513,8 +513,8 @@
     {
       "url": "https://doc.samwaf.com/faq/",
       "title": "常见问题",
-      "description": "常见问题：下文命令示例中的可执行文件名（如 SamWaf64 / SamWaf64.exe ）以你实际下载的版本为准。 常见于 SamWaf 与 Web 应用服务器在同一台服务器的情况。需要把原 Web 服务占用的 80 / 443 改到其他端口，再让 SamWaf 监听 80 / 443 做前置代理。",
-      "lastmod": "2026-12-03T01:35:44.000Z"
+      "description": "常见问题：下文命令示例中的可执行文件名（如 SamWaf64 / SamWaf64.exe ）以你实际下载的版本为准（Linux 常见为 SamWafLinux64 / SamWafLinuxArm64 ）。 如果你是通过 Linux 一键脚本（ install_samwaf.sh…",
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/",
@@ -790,7 +790,7 @@
       "url": "https://doc.samwaf.com/guide/Rule.html",
       "title": "防护规则",
       "description": "防护规则：选中需要处理的特征值，打开开关 ”快捷加入规则“，选择后点击空白处即可。 当前操作便捷性还不是太方便使用, 推荐使用脚本方式",
-      "lastmod": "2026-12-30T00:40:53.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/guide/RunDiagnostic.html",
@@ -916,7 +916,7 @@
       "url": "https://doc.samwaf.com/quickstart/",
       "title": "快速上手",
       "description": "快速上手：强烈建议您在测试环境测试充分再上生产，如遇到问题请及时反馈 下载前请查看 支持的系统 ，按操作系统、CPU 架构和部署方式选择安装包或镜像。",
-      "lastmod": "2026-12-16T04:47:05.000Z"
+      "lastmod": "2026-12-31T02:34:34.000Z"
     },
     {
       "url": "https://doc.samwaf.com/quickstart/supported-systems.html",
