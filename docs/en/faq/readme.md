@@ -1,6 +1,7 @@
 ﻿# Common Issues
 
-> In the command examples below, the executable name (e.g. `SamWaf64` / `SamWaf64.exe`) depends on the build you actually downloaded.
+> In the command examples below, the executable name (e.g. `SamWaf64` / `SamWaf64.exe`) depends on the build you actually downloaded (on Linux this is typically `SamWafLinux64` or `SamWafLinuxArm64`).
+> If you installed or updated SamWaf via the Linux one-click script (`install_samwaf.sh`), you can run **`samwaf`** from any directory to open the interactive management menu, or use `samwaf <subcommand>` (e.g. `samwaf resetpwd`, `samwaf dir`) instead of `./SamWaf64 <subcommand>` without having to `cd` into the installation directory first.
 
 [[toc]]
 
@@ -49,8 +50,12 @@ Reset the password from the command line:
 
 @tab Linux
 
-```
-./SamWaf64 resetpwd
+```bash
+# Installed via the Linux one-click script (run from any directory, or run `samwaf` for the menu)
+samwaf resetpwd
+
+# Manually extracted build (run inside the install directory; use ./SamWafLinuxArm64 on ARM64)
+./SamWafLinux64 resetpwd
 ```
 
 @tab Windows
@@ -126,8 +131,12 @@ Reset Two-Factor Authentication (2FA) from the command line:
 
 @tab Linux
 
-```
-./SamWaf64 resetotp
+```bash
+# Installed via the Linux one-click script (run from any directory, or run `samwaf` for the menu)
+samwaf resetotp
+
+# Manually extracted build (run inside the install directory; use ./SamWafLinuxArm64 on ARM64)
+./SamWafLinux64 resetotp
 ```
 
 @tab Windows
@@ -352,11 +361,20 @@ Usage:
 @tab Linux
 
 ```bash
-./SamWaf64 install     # install service
-./SamWaf64 start       # start
-./SamWaf64 stop        # stop
-./SamWaf64 restart     # restart
-./SamWaf64 uninstall   # uninstall
+# Installed via the Linux one-click script (run from any directory)
+samwaf              # open interactive management menu
+samwaf dir          # print installation directory
+samwaf info         # show installation info and service status
+samwaf start        # start
+samwaf stop         # stop
+samwaf restart      # restart
+
+# Manually extracted build (run inside the install directory; use ./SamWafLinuxArm64 on ARM64)
+./SamWafLinux64 install     # install service
+./SamWafLinux64 start       # start
+./SamWafLinux64 stop        # stop
+./SamWafLinux64 restart     # restart
+./SamWafLinux64 uninstall   # uninstall
 ```
 
 @tab Windows

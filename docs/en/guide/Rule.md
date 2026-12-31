@@ -74,8 +74,14 @@ After opening the "Protection Rules" page, you can see the list of configured ru
 - **Add Rule**: opens the rule edit page to add a rule.
 - **Batch Delete**: deletes multiple selected rules at once (disabled when nothing is selected).
 - **Clear All**: removes all rules under the current filter (a second confirmation appears).
+- **Batch Allow Bots**: enables **Allow Bots** for all selected blocking rules at once (allow/log-only rules are skipped automatically).
+- **Bot Library ↗**: quick shortcut to the Search Engine Bot Library page to view or manage official crawler CIDRs and custom bots.
 - **Rule Chain Mode**: sets where custom rules run in the detection chain (see 5.3).
 - The area below supports searching by **Website**, **Rule Name**, and **Rule Code**; enter values and click **Search**.
+
+::: tip Existing Geo-Blocking Rules Banner
+When existing geo-blocking rules do not have **Allow Bots** enabled, a dismissible info banner appears above the table with **Enable for All** and a **View Bot Library** link. Enable it for public sites that rely on search indexing/SEO; internal or private systems can simply dismiss and ignore it.
+:::
 
 <!-- Image: Protection rule list -->
 
@@ -84,13 +90,11 @@ After opening the "Protection Rules" page, you can see the list of configured ru
 | Field | Description |
 | --- | --- |
 | Website | The protected site this rule applies to |
-| Rule Name | The name of the rule |
-| Rule Code | The unique rule code (system-generated) |
+| Rule Name / Code | Primary line shows action badge (`Deny` / `Ban` / `Drop` / `Allow` / `Log`), rule name, and `Geo` tag; secondary line shows the short rule code (click to copy full UUID) and version (`vN`) |
 | Priority | The rule's salience value; higher wins (see 6.1 and section 7) |
-| Rule Version | The rule's version number |
+| Allow Bots | Shown for blocking rules as an inline switch + status (`Allowed` / `Off`); non-blocking rules display `—` |
 | Rule Status | Rule toggle, `Enabled` / `Disabled`; can be switched directly in the list |
-| Update Time | Last modification time of the rule |
-| Create Time | Creation time of the rule |
+| Update Time | Last modification time (hover tooltip shows both Create Time and Update Time) |
 | Operation | Edit, Delete |
 
 ### 5.3 Rule Chain Mode
@@ -100,7 +104,7 @@ Click **Rule Chain Mode** in the toolbar to set where custom rules run in the wh
 | Mode | Description |
 | --- | --- |
 | Default order (legacy-compatible) | Custom rules run after CC detection. Allow actions can only skip checks placed after them (AI/Sensitive/OWASP/Anti-leech/CSRF/Upload/Captcha). Behavior stays the same for existing users. |
-| Rule First (latest mode, recommended) | Custom rules run earlier — after the blocklist and before Bot/SQLI/XSS/CC. Only then can `RF.Allow("CC")`, `RF.Allow("SQLI")`, etc. actually skip these front checks, giving allow/whitelist rules more flexibility. |
+| Rule First (latest mode, recommended) | Custom rules run earlier — after the blocklist and before SQLI/XSS/CC. Only then can `RF.Allow("CC")`, `RF.Allow("SQLI")`, etc. actually skip these front checks, giving allow/whitelist rules more flexibility. **Read-only verified bot identification always runs before custom rules**, so both `MF.IsSafeBot()` and per-rule **Allow Bots** work accurately in either mode. |
 
 <!-- Image: Rule chain mode dialog -->
 
@@ -117,6 +121,15 @@ Click **Add Rule** or **Edit** on a rule to open the rule edit page.
 | Rule Salience | The salience (priority) value; higher wins. Range 0-10000, default 10. **Site rules and global rules are arbitrated together by this value** — see section 7 |
 | Editing Mode | Choose `Interface` or `Manual Code` |
 | Rule Status | Rule toggle, `Enabled` / `Disabled` |
+| Allow Bots | Shown for blocking rules (`Deny` / `Ban` / `Drop`) in both Interface and Manual Code modes. When enabled, search engine crawlers **strong-verified** via official CIDR or FCrDNS bypass this blocking rule (spoofed bot UAs remain blocked, and deeper SQLi/XSS/OWASP checks stay active). Enabled by default only when creating a new geo-blocking rule; existing rules stay off by default. **Recommended for public SEO sites; internal or private systems do not need it.** Includes a quick link to the Search Engine Bot Library. |
+
+::: tip Rule Configuration Tips Panel
+Below **Base Information**, a unified **Rule Configuration Tips** panel (hidden when there are no notices) consolidates rule checks with one-click fixes:
+- **Error (RE2 Regex)**: alerts when unsupported lookarounds or backreferences are used;
+- **Note (Private IP Exclusion)**: offers a one-click **Exclude Private IPs** action on geo-exclusion rules;
+- **Note (Allow Bots)**: reminds that public SEO sites can enable **Allow Bots** on geo-blocking rules with one click (not needed for internal systems);
+- **Perf (BODY Regex)**: advises narrowing URL/method conditions before scanning request `BODY` with regex.
+:::
 
 ::: warning
 In **Manual Code** mode, the `salience` written by hand in the script is overwritten by the **Rule Salience** field; the form value always wins. To change the priority, edit that input — changing the number in the script has no effect.

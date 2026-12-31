@@ -6,7 +6,7 @@ Use the CLI to create, update, inspect, start, stop and delete websites on a loc
 
 Site operations go through the running SamWaf admin server and use the website management validation and hot reload. `apikey init` can create a local CLI Key offline; start the service before running `site` commands.
 
-Command-line site management is available starting with backend `v1.3.25-beta.10`. Run commands from the program directory. Linux examples use `./SamWafLinux64`; Windows examples use `.\SamWaf64.exe`. Replace these with your actual executable name. Installing and controlling system services requires the appropriate system privileges.
+Command-line site management is available starting with backend `v1.3.25-beta.10`. Run commands from the program directory. Linux examples use `./SamWafLinux64` (if installed or updated via the Linux one-click script `install_samwaf.sh`, you can use the global `samwaf` command from any directory instead, or run `samwaf` with no arguments to open the interactive management menu); Windows examples use `.\SamWaf64.exe`. Replace these with your actual executable name. Installing and controlling system services requires the appropriate system privileges.
 
 ## 2 Quick start on a new VM
 

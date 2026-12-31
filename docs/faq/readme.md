@@ -1,6 +1,7 @@
 ﻿# 常见问题
 
-> 下文命令示例中的可执行文件名（如 `SamWaf64` / `SamWaf64.exe`）以你实际下载的版本为准。
+> 下文命令示例中的可执行文件名（如 `SamWaf64` / `SamWaf64.exe`）以你实际下载的版本为准（Linux 常见为 `SamWafLinux64` / `SamWafLinuxArm64`）。
+> 如果你是通过 Linux 一键脚本（`install_samwaf.sh`）安装或更新的，可直接在任意目录运行 **`samwaf`** 打开交互式管理菜单，或用 `samwaf <子命令>`（如 `samwaf resetpwd`、`samwaf dir`）替代 `./SamWaf64 <子命令>`，无需先 `cd` 到安装目录。
 
 [[toc]]
 
@@ -49,8 +50,12 @@
 
 @tab Linux
 
-```
-./SamWaf64 resetpwd
+```bash
+# 通过一键脚本安装的用户（任意目录直接执行，或直接输入 samwaf 打开交互菜单）
+samwaf resetpwd
+
+# 手动解压安装的用户（先 cd 到安装目录，ARM64 为 ./SamWafLinuxArm64）
+./SamWafLinux64 resetpwd
 ```
 
 @tab Windows
@@ -126,8 +131,12 @@ token_expire_time  管理平台令牌有效期，单位分钟（默认 30 分钟
 
 @tab Linux
 
-```
-./SamWaf64 resetotp
+```bash
+# 通过一键脚本安装的用户（任意目录直接执行，或直接输入 samwaf 打开交互菜单）
+samwaf resetotp
+
+# 手动解压安装的用户（先 cd 到安装目录，ARM64 为 ./SamWafLinuxArm64）
+./SamWafLinux64 resetotp
 ```
 
 @tab Windows
@@ -349,11 +358,20 @@ SamWaf 是单个可执行文件，除直接运行外，还支持以下子命令�
 @tab Linux
 
 ```bash
-./SamWaf64 install     # 安装服务
-./SamWaf64 start       # 启动
-./SamWaf64 stop        # 停止
-./SamWaf64 restart     # 重启
-./SamWaf64 uninstall   # 卸载
+# 通过一键脚本安装的用户（任意目录可直接执行）
+samwaf              # 打开交互式数字管理菜单
+samwaf dir          # 查看安装目录（忘掉装在哪时用）
+samwaf info         # 查看安装目录与服务状态
+samwaf start        # 启动
+samwaf stop         # 停止
+samwaf restart      # 重启
+
+# 手动解压安装的用户（在安装目录执行，ARM64 为 ./SamWafLinuxArm64）
+./SamWafLinux64 install     # 安装服务
+./SamWafLinux64 start       # 启动
+./SamWafLinux64 stop        # 停止
+./SamWafLinux64 restart     # 重启
+./SamWafLinux64 uninstall   # 卸载
 ```
 
 @tab Windows

@@ -36,6 +36,15 @@ curl -sSO https://update.samwaf.com/latest/install_samwaf.sh && bash install_sam
 ```
 curl -sSO https://update.samwaf.com/latest/install_samwaf.sh && bash install_samwaf.sh uninstall 
 ```
+
+- 全局命令行管理（通过一键安装脚本安装/更新后自动注册 `samwaf` 全局命令，无需记住安装目录或文件名，任意目录可执行）：
+```bash
+samwaf              # 打开交互式管理菜单（启停/重启/重置密码/重置2FA/回退/查目录）
+samwaf restart      # 重启服务
+samwaf resetpwd     # 重置管理员密码
+samwaf dir          # 查看安装目录（可配合 cd "$(samwaf dir)" 快速进入）
+samwaf info         # 查看安装目录、配置/日志路径与服务运行状态
+```
  
 
 @tab Windows

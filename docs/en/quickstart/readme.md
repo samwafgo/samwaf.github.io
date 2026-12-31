@@ -38,6 +38,15 @@ curl -sSO https://update.samwaf.com/latest/install_samwaf.sh && bash install_sam
 curl -sSO https://update.samwaf.com/latest/install_samwaf.sh && bash install_samwaf.sh uninstall 
 ```
 
+- Global CLI shortcut (automatically registered by the one-click installer/updater as `samwaf`, usable from any directory without remembering the install path or binary name):
+```bash
+samwaf              # Open interactive management menu (start/stop/restart/resetpwd/resetotp/rollback/info)
+samwaf restart      # Restart the service
+samwaf resetpwd     # Reset the administrator password
+samwaf dir          # Print the installation directory (use with cd "$(samwaf dir)")
+samwaf info         # Show install directory, config/log paths, and service status
+```
+
 @tab Windows
 
 - Direct start:
